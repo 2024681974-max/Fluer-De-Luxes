@@ -1,0 +1,1433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover elegant flower bouquets and floral arrangements at Fleur de Luxe. Beautiful blooms for every special occasion.">
+
+    <title>Fleur de Luxe | Luxury Florist</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* HOMEPAGE ADDITIONAL STYLES */
+
+        .home-extra-buttons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+
+        .home-secondary-btn {
+            display: inline-block;
+            padding: 13px 28px;
+            border: 1px solid #d6b476;
+            color: #541326;
+            background: #fff8ef;
+            text-decoration: none;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: 0.3s ease;
+        }
+
+        .home-secondary-btn:hover {
+            background: #541326;
+            color: #fff8ef;
+        }
+
+        .home-welcome-message {
+            text-align: center;
+            margin: 24px auto 0;
+            padding: 14px 20px;
+            max-width: 600px;
+            border: 1px solid #d6b476;
+            background: #fff8ef;
+            color: #541326;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            border-radius: 8px;
+        }
+
+        .home-welcome-message[hidden] {
+            display: none !important;
+        }
+
+        .home-message-button {
+            display: block;
+            margin: 25px auto 0;
+            padding: 12px 24px;
+            border: 1px solid #d6b476;
+            background: #541326;
+            color: #fff8ef;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .home-message-button:hover {
+            background: #290c18;
+        }
+
+
+        /* ====================================
+           HOMEPAGE OCCASION CARDS
+        ==================================== */
+
+        .occasions .occasion-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 25px;
+            align-items: stretch;
+            margin-top: 40px;
+        }
+
+        .occasions .occasion-grid > .occasion-card {
+            display: flex;
+            flex-direction: column;
+            height: auto;
+            min-height: 0;
+            padding: 0;
+            margin: 0;
+            overflow: hidden;
+            border-radius: 12px;
+            background: rgba(255, 250, 246, 0.97);
+            border: 1px solid rgba(214, 180, 118, 0.45);
+            box-shadow: 0 8px 25px rgba(60, 10, 25, 0.12);
+            text-align: center;
+            text-decoration: none !important;
+            color: #541326 !important;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .occasions .occasion-grid > .occasion-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 15px 35px rgba(60, 10, 25, 0.18);
+        }
+
+        .occasions .occasion-grid > .occasion-card img {
+            display: block;
+            width: 100%;
+            height: 250px;
+            min-height: 250px;
+            max-height: 250px;
+            object-fit: cover;
+            object-position: center;
+            flex-shrink: 0;
+            transition: transform 0.4s ease;
+        }
+
+        .occasions .occasion-grid > .occasion-card:hover img {
+            transform: scale(1.02);
+        }
+
+        .occasions .occasion-grid > .occasion-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 500;
+            color: #541326 !important;
+            text-decoration: none !important;
+            margin: 25px 15px 10px;
+        }
+
+        .occasions .occasion-grid > .occasion-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #84646c !important;
+            text-decoration: none !important;
+            margin: 0;
+            padding: 0 25px 30px;
+        }
+
+        .occasions .occasion-grid > .occasion-card:focus-visible {
+            outline: 3px solid #d6b476;
+            outline-offset: 4px;
+        }
+
+
+        /* ====================================
+           LUXURY PROMOTIONAL POPUP
+        ==================================== */
+
+        #bloomOffer {
+            box-sizing: border-box;
+            position: fixed;
+            inset: 0;
+            width: min(780px, calc(100% - 28px));
+            max-height: 90vh;
+            padding: 0;
+            border: 1px solid #d6b476;
+            border-radius: 12px;
+            background: #fff8ef;
+            color: #541326;
+            margin: auto;
+            overflow: auto;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: 0 20px 70px rgba(41, 12, 24, 0.3);
+        }
+
+
+        /* BLURRED BACKGROUND */
+
+        #bloomOffer::backdrop {
+            background: rgba(41, 12, 24, 0.6);
+            backdrop-filter: blur(5px);
+        }
+
+
+        /* POPUP ANIMATION */
+
+        #bloomOffer[open] {
+            animation: bloomIn 0.35s ease-out;
+        }
+
+        @keyframes bloomIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+        }
+
+
+        /* POPUP LAYOUT */
+
+        .bloom-layout {
+            display: grid;
+            grid-template-columns: 43% 57%;
+            position: relative;
+        }
+
+
+        /* PROMOTIONAL FLOWER PICTURE */
+
+        .bloom-photo {
+            width: 100%;
+            height: 100%;
+            min-height: 420px;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+
+        /* POPUP CONTENT */
+
+        .bloom-content {
+            padding: 40px 28px;
+            text-align: center;
+            box-sizing: border-box;
+        }
+
+
+        /* CLOSE BUTTON */
+
+        .bloom-close {
+            position: absolute;
+            right: 10px;
+            top: 8px;
+            border: 0;
+            background: #fff8ef;
+            color: #541326;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            font-size: 24px;
+            cursor: pointer;
+            z-index: 2;
+        }
+
+        .bloom-close:hover {
+            background: #541326;
+            color: #fff8ef;
+        }
+
+
+        /* BRAND NAME */
+
+        .bloom-brand {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #88652f;
+        }
+
+
+        /* POPUP HEADING */
+
+        .bloom-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: 500;
+            color: #541326;
+            margin: 12px 0;
+        }
+
+
+        /* DISCOUNT TEXT */
+
+        .bloom-discount {
+            font-family: 'Playfair Display', serif;
+            font-size: 44px;
+            color: #541326;
+            line-height: 1.2;
+        }
+
+        .bloom-content p {
+            font-size: 12px;
+            line-height: 1.7;
+            margin: 12px 0;
+            color: #6a535a;
+        }
+
+
+        /* NAME AND EMAIL INPUT */
+
+        .bloom-content input {
+            box-sizing: border-box;
+            width: 100%;
+            padding: 12px;
+            margin: 5px 0;
+            border: 1px solid #d6b476;
+            background: #ffffff;
+            color: #541326;
+            font: 13px 'Poppins', sans-serif;
+            border-radius: 3px;
+        }
+
+        .bloom-content input:focus {
+            outline: 1px solid #541326;
+            border-color: #541326;
+        }
+
+
+        /* CLAIM MY GIFT BUTTON */
+
+        .bloom-claim {
+            width: 100%;
+            padding: 13px;
+            margin-top: 12px;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            font: 12px 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .bloom-claim:hover {
+            background: #290c18;
+        }
+
+
+        /* NO THANKS BUTTON */
+
+        .bloom-later {
+            background: none;
+            border: 0;
+            text-decoration: underline;
+            color: #84646c;
+            font: 11px 'Poppins', sans-serif;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .bloom-later:hover {
+            color: #541326;
+        }
+
+
+        /* VOUCHER CODE */
+
+        .bloom-code {
+            border: 1px dashed #d6b476;
+            padding: 15px;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #541326;
+            background: #ffffff;
+        }
+
+        #bloomOffer [hidden] {
+            display: none !important;
+        }
+
+
+        /* ====================================
+           TABLET RESPONSIVE DESIGN
+        ==================================== */
+
+        @media (max-width: 900px) {
+
+            .occasions .occasion-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+        }
+
+
+        /* ====================================
+           MOBILE RESPONSIVE DESIGN
+        ==================================== */
+
+        @media (max-width: 600px) {
+
+            .occasions .occasion-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .occasions .occasion-grid > .occasion-card img {
+                height: 230px;
+                min-height: 230px;
+                max-height: 230px;
+            }
+
+            .bloom-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .bloom-photo {
+                height: 160px;
+                min-height: 0;
+            }
+
+            .bloom-content {
+                padding: 24px 20px;
+            }
+
+            .bloom-discount {
+                font-size: 36px;
+            }
+
+        }
+
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            #bloomOffer[open] {
+                animation: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html"
+           class="active"
+           aria-current="page">
+
+            HOME
+
+        </a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html">OCCASIONS</a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html">
+
+            CART (<span id="cart-count">0</span>)
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <p class="script">
+
+                    Welcome to Fleur de Luxe
+
+                </p>
+
+                <h2>
+
+                    The Art of Beautiful Blooms
+
+                </h2>
+
+                <p>
+
+                    Discover timeless floral elegance,
+                    thoughtfully created to celebrate
+                    love, happiness and life's most
+                    beautiful moments.
+
+                </p>
+
+                <a href="flowers.html" class="btn">
+
+                    EXPLORE OUR COLLECTION
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- WELCOME SECTION -->
+
+        <section class="welcome">
+
+            <div class="section-heading">
+
+                <p class="script">
+
+                    A Touch of Floral Elegance
+
+                </p>
+
+                <h2>
+
+                    Welcome to Fleur de Luxe
+
+                </h2>
+
+                <div class="ornament">
+
+                    ❀ ✦ ❀
+
+                </div>
+
+            </div>
+
+            <p>
+
+                At Fleur de Luxe, we believe that
+                every flower tells a beautiful story.
+                Our passion is to create elegant
+                floral arrangements that express
+                love, appreciation and happiness.
+
+            </p>
+
+            <p>
+
+                From romantic roses to cheerful
+                sunflowers, our carefully selected
+                blooms are designed to make every
+                occasion truly unforgettable.
+
+            </p>
+
+            <button
+                type="button"
+                class="home-message-button"
+                id="welcomeButton"
+                aria-expanded="false"
+                aria-controls="welcomeMessage">
+
+                A LITTLE MESSAGE FOR YOU ✦
+
+            </button>
+
+            <p class="home-welcome-message"
+               id="welcomeMessage"
+               role="status"
+               hidden>
+
+                Every flower is a little reminder
+                that beautiful moments deserve
+                to be celebrated. Thank you for
+                visiting Fleur de Luxe! 🌷
+
+            </p>
+
+        </section>
+
+
+        <!-- SIGNATURE COLLECTION -->
+
+        <section class="featured">
+
+            <div class="section-heading">
+
+                <p class="script">
+
+                    Handpicked with Love
+
+                </p>
+
+                <h2>
+
+                    Our Signature Collection
+
+                </h2>
+
+                <div class="ornament">
+
+                    ❀ ✦ ❀
+
+                </div>
+
+            </div>
+
+            <p style="text-align:center;">
+
+                Explore some of our favourite
+                floral creations, carefully
+                selected for every beautiful moment.
+
+            </p>
+
+
+            <div class="flower-grid">
+
+
+                <!-- FLOWER 1 -->
+
+                <article class="flower-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=85"
+                        alt="Beautiful romantic roses"
+                        loading="lazy">
+
+                    <h3>Royal Roses</h3>
+
+                    <p>
+
+                        Classic roses expressing
+                        deep love, passion and
+                        timeless romance.
+
+                    </p>
+
+                    <div class="price">
+
+                        RM 159.00
+
+                    </div>
+
+                    <a href="product.html?id=royal-roses"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- FLOWER 2 -->
+
+                <article class="flower-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=85"
+                        alt="Beautiful spring flowers"
+                        loading="lazy">
+
+                    <h3>Timeless Tulips</h3>
+
+                    <p>
+
+                        Graceful tulips symbolising
+                        affection, happiness and
+                        new beginnings.
+
+                    </p>
+
+                    <div class="price">
+
+                        RM 139.00
+
+                    </div>
+
+                    <a href="flowers.html"
+                       class="product-btn">
+
+                        VIEW COLLECTION
+
+                    </a>
+
+                </article>
+
+
+                <!-- FLOWER 3 -->
+
+                <article class="flower-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=85"
+                        alt="Elegant floral arrangement"
+                        loading="lazy">
+
+                    <h3>Exquisite Orchids</h3>
+
+                    <p>
+
+                        Sophisticated orchids
+                        representing elegance,
+                        beauty and admiration.
+
+                    </p>
+
+                    <div class="price">
+
+                        RM 189.00
+
+                    </div>
+
+                    <a href="flowers.html"
+                       class="product-btn">
+
+                        VIEW COLLECTION
+
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <div class="home-extra-buttons">
+
+                <a href="flowers.html" class="btn">
+
+                    VIEW ALL FLOWERS
+
+                </a>
+
+                <a href="contact.html"
+                   class="home-secondary-btn">
+
+                    CONTACT US
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLORAL QUOTE -->
+
+        <section class="quote">
+
+            <p class="script">
+
+                A Little Floral Inspiration
+
+            </p>
+
+            <h2>
+
+                Flowers are the beautiful language
+                of love, kindness and happiness.
+
+            </h2>
+
+            <p>
+
+                Let every bloom express
+                what words cannot say.
+
+            </p>
+
+        </section>
+
+
+        <!-- OCCASIONS SECTION -->
+
+        <section class="occasions">
+
+            <div class="section-heading">
+
+                <p class="script">
+
+                    Celebrate Every Moment
+
+                </p>
+
+                <h2>
+
+                    Flowers for Every Occasion
+
+                </h2>
+
+                <div class="ornament">
+
+                    ❀ ✦ ❀
+
+                </div>
+
+            </div>
+
+            <p style="text-align:center;">
+
+                Whether it is a celebration
+                of love, happiness or achievement,
+                our flowers make every moment
+                more meaningful.
+
+            </p>
+
+
+            <div class="occasion-grid">
+
+
+                <!-- WEDDINGS -->
+
+                <a href="collection.html?occasion=2"
+                   class="occasion-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=85"
+                        alt="Elegant wedding celebration"
+                        loading="lazy">
+
+                    <h3>Weddings</h3>
+
+                    <p>
+
+                        Elegant blooms for your
+                        unforgettable special day.
+
+                    </p>
+
+                </a>
+
+
+                <!-- ANNIVERSARIES -->
+
+                <a href="collection.html?occasion=0"
+                   class="occasion-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=85"
+                        alt="Romantic flowers for anniversaries"
+                        loading="lazy">
+
+                    <h3>Anniversaries</h3>
+
+                    <p>
+
+                        Romantic flowers to celebrate
+                        your beautiful love story.
+
+                    </p>
+
+                </a>
+
+
+                <!-- BIRTHDAYS -->
+
+                <a href="collection.html?occasion=1"
+                   class="occasion-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85"
+                        alt="Beautiful birthday flowers"
+                        loading="lazy"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=800&q=85';">
+
+                    <h3>Birthdays</h3>
+
+                    <p>
+
+                        Cheerful arrangements
+                        to brighten someone's
+                        special celebration.
+
+                    </p>
+
+                </a>
+
+            </div>
+
+
+            <div class="home-extra-buttons">
+
+                <a href="occasions.html" class="btn">
+
+                    EXPLORE ALL OCCASIONS
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+
+        <section class="closing">
+
+            <p class="script">
+
+                Made with Love
+
+            </p>
+
+            <h2>
+
+                Let Your Story Bloom with Us
+
+            </h2>
+
+            <p>
+
+                Celebrate life's most beautiful
+                moments with elegant flowers
+                thoughtfully created just for you.
+
+            </p>
+
+            <a href="contact.html" class="btn">
+
+                GET IN TOUCH
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>
+
+            Fleur de Luxe
+
+        </h2>
+
+        <p>
+
+            Where Every Bloom Tells a Story
+
+        </p>
+
+        <p>
+
+            Creating beautiful moments,
+            one flower at a time.
+
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ====================================
+         LUXURY PROMOTIONAL POPUP
+    ===================================== -->
+
+    <dialog id="bloomOffer"
+            aria-labelledby="bloomTitle">
+
+        <div class="bloom-layout">
+
+
+            <!-- PROMOTIONAL PICTURE -->
+
+            <img class="bloom-photo"
+                 src="popup-bouquet.png"
+                 alt="Elegant Fleur de Luxe bouquet">
+
+
+            <!-- CLOSE BUTTON -->
+
+            <button type="button"
+                    class="bloom-close"
+                    aria-label="Close offer">
+
+                &times;
+
+            </button>
+
+
+            <!-- PROMOTIONAL CONTENT -->
+
+            <div class="bloom-content">
+
+                <div class="bloom-brand">
+
+                    ✦ FLEUR DE LUXE ✦
+
+                </div>
+
+                <h2 id="bloomTitle">
+
+                    A Little Gift for You
+
+                </h2>
+
+
+                <!-- SIGNUP FORM -->
+
+                <div id="bloomSignup">
+
+                    <div class="bloom-discount">
+
+                        RM12 OFF
+
+                    </div>
+
+                    <p>
+
+                        Your First Order
+
+                    </p>
+
+                    <p>
+
+                        Discover beautiful blooms,
+                        exclusive offers and
+                        our latest collections.
+
+                    </p>
+
+
+                    <form id="bloomForm">
+
+                        <!-- FIRST NAME -->
+
+                        <input
+                            type="text"
+                            name="firstName"
+                            placeholder="First Name"
+                            aria-label="First name"
+                            autocomplete="given-name"
+                            maxlength="60"
+                            required>
+
+
+                        <!-- EMAIL ADDRESS -->
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Email Address"
+                            aria-label="Email address"
+                            autocomplete="email"
+                            required>
+
+
+                        <p style="font-size:10px;">
+
+                            Demo offer only.
+                            Your email is not submitted
+                            or stored.
+
+                        </p>
+
+
+                        <!-- CLAIM GIFT BUTTON -->
+
+                        <button class="bloom-claim"
+                                type="submit">
+
+                            CLAIM MY GIFT
+
+                        </button>
+
+                    </form>
+
+
+                    <!-- DISMISS POPUP -->
+
+                    <button class="bloom-later"
+                            type="button">
+
+                        No thanks, maybe later
+
+                    </button>
+
+                </div>
+
+
+                <!-- ====================================
+                     SUCCESS MESSAGE AND VOUCHER
+                ===================================== -->
+
+                <div id="bloomSuccess" hidden>
+
+                    <div style="font-size:40px;
+                                margin:20px 0;">
+
+                        🎁
+
+                    </div>
+
+                    <p id="bloomGreeting"
+                       style="font-family:'Playfair Display',serif;
+                              font-size:25px;
+                              color:#541326;">
+
+                    </p>
+
+                    <p>
+
+                        Your exclusive welcome gift
+
+                    </p>
+
+                    <div class="bloom-code">
+
+                        BLOOM12
+
+                    </div>
+
+                    <p>
+
+                        Enjoy RM12 off your first order.
+                        Save this code for your
+                        first order enquiry.
+
+                    </p>
+
+                    <button class="bloom-claim"
+                            id="bloomContinue"
+                            type="button">
+
+                        CONTINUE SHOPPING
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- SHARED WEBSITE JAVASCRIPT -->
+
+    <script src="script.js"></script>
+
+
+    <!-- ====================================
+         ORIGINAL WELCOME MESSAGE JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+        const welcomeButton =
+            document.getElementById("welcomeButton");
+
+        const welcomeMessage =
+            document.getElementById("welcomeMessage");
+
+
+        welcomeButton.addEventListener("click", function() {
+
+            const isHidden = welcomeMessage.hidden;
+
+            welcomeMessage.hidden = !isHidden;
+
+            welcomeButton.setAttribute(
+                "aria-expanded",
+                String(isHidden)
+            );
+
+            welcomeButton.textContent = isHidden
+                ? "HIDE MESSAGE ✦"
+                : "A LITTLE MESSAGE FOR YOU ✦";
+
+        });
+
+    </script>
+
+
+    <!-- ====================================
+         PROMOTIONAL POPUP JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+        (function() {
+
+            const dialog =
+                document.getElementById("bloomOffer");
+
+            const bloomForm =
+                document.getElementById("bloomForm");
+
+            const bloomSignup =
+                document.getElementById("bloomSignup");
+
+            const bloomSuccess =
+                document.getElementById("bloomSuccess");
+
+            const bloomGreeting =
+                document.getElementById("bloomGreeting");
+
+            const bloomContinue =
+                document.getElementById("bloomContinue");
+
+
+            /* CLOSE POPUP FUNCTION */
+
+            function closeOffer() {
+
+                dialog.close();
+
+            }
+
+
+            /* CLOSE BUTTON */
+
+            dialog.querySelector(
+                ".bloom-close"
+            ).addEventListener(
+                "click",
+                closeOffer
+            );
+
+
+            /* NO THANKS BUTTON */
+
+            dialog.querySelector(
+                ".bloom-later"
+            ).addEventListener(
+                "click",
+                closeOffer
+            );
+
+
+            /* CONTINUE SHOPPING BUTTON */
+
+            bloomContinue.addEventListener(
+                "click",
+                closeOffer
+            );
+
+
+            /* CLOSE WHEN CLICKING OUTSIDE */
+
+            dialog.addEventListener("click", function(event) {
+
+                if (event.target === dialog) {
+
+                    const rect =
+                        dialog.getBoundingClientRect();
+
+                    if (
+
+                        event.clientX < rect.left ||
+
+                        event.clientX > rect.right ||
+
+                        event.clientY < rect.top ||
+
+                        event.clientY > rect.bottom
+
+                    ) {
+
+                        closeOffer();
+
+                    }
+
+                }
+
+            });
+
+
+            /* HANDLE SIGNUP FORM */
+
+            bloomForm.addEventListener(
+                "submit",
+                function(event) {
+
+                    event.preventDefault();
+
+
+                    /* GET VISITOR NAME */
+
+                    const firstName =
+                        this.elements.firstName.value.trim();
+
+
+                    if (!firstName) {
+
+                        this.elements.firstName.focus();
+
+                        return;
+
+                    }
+
+
+                    /* PERSONALISED GREETING */
+
+                    bloomGreeting.textContent =
+
+                        "Welcome, " + firstName + "!";
+
+
+                    /* RESET FORM */
+
+                    this.reset();
+
+
+                    /* DISPLAY VOUCHER */
+
+                    bloomSignup.hidden = true;
+
+                    bloomSuccess.hidden = false;
+
+                    bloomContinue.focus();
+
+                }
+            );
+
+
+            /* ====================================
+               SHOW POPUP ONCE PER BROWSER SESSION
+            ===================================== */
+
+            let seen = false;
+
+            try {
+
+                seen = sessionStorage.getItem(
+                    "fleurBloomOfferSeen"
+                ) === "1";
+
+            } catch (error) {
+
+                seen = false;
+
+            }
+
+
+            /* SHOW POPUP AFTER 3 SECONDS */
+
+            if (!seen) {
+
+                setTimeout(function() {
+
+                    if (dialog.open) {
+
+                        return;
+
+                    }
+
+                    dialog.showModal();
+
+
+                    try {
+
+                        sessionStorage.setItem(
+                            "fleurBloomOfferSeen",
+                            "1"
+                        );
+
+                    } catch (error) {
+
+                        // Popup still works without storage.
+
+                    }
+
+                }, 3000);
+
+            }
+
+        })();
+
+    </script>
+
+</body>
+
+</html>

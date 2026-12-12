@@ -1,0 +1,694 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover the story, mission, vision and values behind Fleur de Luxe, a luxury floral brand dedicated to beautiful moments.">
+
+    <title>Fleur de Luxe | Luxury Florist</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ADDITIONAL ABOUT PAGE STYLES -->
+    <style>
+
+        .why-choose-section {
+            padding: 70px 8%;
+            background: #fff8ef;
+        }
+
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            max-width: 1200px;
+            margin: 35px auto 0;
+        }
+
+        .why-choose-card {
+            background: #ffffff;
+            border: 1px solid #e6d4bc;
+            border-radius: 12px;
+            padding: 35px 25px;
+            text-align: center;
+            box-shadow: 0 6px 22px rgba(84, 19, 38, 0.07);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+        }
+
+        .why-choose-card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 12px 28px rgba(84, 19, 38, 0.13);
+        }
+
+        .why-choose-icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .why-choose-card h3 {
+            font-family: 'Playfair Display', serif;
+            color: #541326;
+            font-size: 22px;
+            margin-bottom: 15px;
+        }
+
+        .why-choose-card p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #5e4b50;
+        }
+
+        .about-message-btn {
+            display: block;
+            margin: 30px auto 0;
+            padding: 13px 27px;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            border-radius: 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .about-message-btn:hover {
+            background: #290c18;
+        }
+
+        .about-special-message {
+            max-width: 650px;
+            margin: 25px auto 0;
+            padding: 20px 25px;
+            text-align: center;
+            background: #f7ece8;
+            border: 1px solid #d6b476;
+            border-radius: 10px;
+            color: #541326;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .about-special-message[hidden] {
+            display: none !important;
+        }
+
+        @media (max-width: 850px) {
+
+            .why-choose-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .why-choose-section {
+                padding: 50px 6%;
+            }
+
+            .why-choose-grid {
+                grid-template-columns: 1fr;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .why-choose-card {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION BAR -->
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html"
+           class="active"
+           aria-current="page">
+
+            ABOUT US
+
+        </a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html">OCCASIONS</a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html">
+
+            CART (<span id="cart-count">0</span>)
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- ABOUT US BANNER -->
+        <div class="page-banner">
+
+            <p>
+                DISCOVER OUR STORY
+            </p>
+
+            <h2>
+                About Fleur de Luxe
+            </h2>
+
+            <p>
+                WHERE BEAUTY BLOOMS WITH ELEGANCE
+            </p>
+
+        </div>
+
+
+        <!-- OUR STORY -->
+        <section>
+
+            <div class="section-heading">
+
+                <p class="script">
+                    The Beauty Behind Every Bloom
+                </p>
+
+                <h2>
+                    Our Story
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <div class="story">
+
+                <img
+                    src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=900&q=85"
+                    alt="Beautiful pastel floral arrangement"
+                    loading="lazy">
+
+                <div class="story-text">
+
+                    <h2>
+                        A Passion for Flowers
+                    </h2>
+
+                    <p>
+                        Fleur de Luxe is a luxury floral
+                        brand inspired by the beauty
+                        of nature and the meaningful
+                        emotions that flowers express.
+                        We specialise in elegant
+                        bouquets and floral arrangements
+                        for life's special moments.
+                    </p>
+
+                    <p>
+                        Our floral collections are
+                        thoughtfully designed for
+                        customers who appreciate
+                        beauty, creativity and quality.
+                        From romantic celebrations
+                        and birthdays to weddings
+                        and graduations, we aim to
+                        make every occasion memorable.
+                    </p>
+
+                    <p>
+                        We believe that every flower
+                        tells a special story.
+                        Through carefully selected
+                        blooms, artistic arrangements
+                        and attention to detail,
+                        we help customers express
+                        love, happiness, gratitude
+                        and appreciation.
+                    </p>
+
+                    <p>
+                        At Fleur de Luxe, our goal
+                        is to bring elegance and
+                        happiness into everyday life,
+                        one beautiful bouquet
+                        at a time.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MISSION AND VISION -->
+        <section class="mission-section">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    What Inspires Us
+                </p>
+
+                <h2>
+                    Our Mission &amp; Vision
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <div class="mission-grid">
+
+                <!-- MISSION -->
+                <div class="mission-card">
+
+                    <div class="symbol">
+                        🌹
+                    </div>
+
+                    <h3>
+                        Our Mission
+                    </h3>
+
+                    <p>
+                        To provide beautiful,
+                        high-quality floral
+                        arrangements that express
+                        love, happiness and
+                        appreciation. We aim to
+                        create memorable experiences
+                        through creativity,
+                        elegance and excellent
+                        customer service.
+                    </p>
+
+                </div>
+
+
+                <!-- VISION -->
+                <div class="mission-card">
+
+                    <div class="symbol">
+                        ✨
+                    </div>
+
+                    <h3>
+                        Our Vision
+                    </h3>
+
+                    <p>
+                        To become a trusted and
+                        recognised luxury florist
+                        known for exceptional
+                        floral designs, creativity
+                        and meaningful customer
+                        experiences. We hope to
+                        bring beauty and happiness
+                        to every special occasion.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- CORE VALUES -->
+        <section>
+
+            <div class="section-heading">
+
+                <p class="script">
+                    The Heart of Fleur de Luxe
+                </p>
+
+                <h2>
+                    Our Core Values
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <div class="values-grid">
+
+                <!-- CREATIVITY -->
+                <div class="value-card">
+
+                    <div class="symbol">
+                        🎨
+                    </div>
+
+                    <h3>
+                        Creativity
+                    </h3>
+
+                    <p>
+                        We create unique and
+                        elegant floral arrangements
+                        with imagination and
+                        artistic attention to detail.
+                    </p>
+
+                </div>
+
+
+                <!-- QUALITY -->
+                <div class="value-card">
+
+                    <div class="symbol">
+                        🌷
+                    </div>
+
+                    <h3>
+                        Quality
+                    </h3>
+
+                    <p>
+                        We carefully select
+                        beautiful flowers and
+                        materials to ensure every
+                        arrangement meets our
+                        high standards.
+                    </p>
+
+                </div>
+
+
+                <!-- CUSTOMER CARE -->
+                <div class="value-card">
+
+                    <div class="symbol">
+                        💗
+                    </div>
+
+                    <h3>
+                        Customer Care
+                    </h3>
+
+                    <p>
+                        We value every customer
+                        and aim to provide friendly,
+                        thoughtful and reliable
+                        service for every occasion.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- WHY CHOOSE US -->
+        <section class="why-choose-section">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    What Makes Us Special
+                </p>
+
+                <h2>
+                    Why Choose Fleur de Luxe?
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <div class="why-choose-grid">
+
+                <!-- FEATURE 1 -->
+                <div class="why-choose-card">
+
+                    <div class="why-choose-icon">
+                        💐
+                    </div>
+
+                    <h3>
+                        Elegant Floral Designs
+                    </h3>
+
+                    <p>
+                        Our floral arrangements
+                        combine creativity,
+                        beauty and elegance
+                        to make every bouquet
+                        special and memorable.
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURE 2 -->
+                <div class="why-choose-card">
+
+                    <div class="why-choose-icon">
+                        🌸
+                    </div>
+
+                    <h3>
+                        Thoughtfully Selected Blooms
+                    </h3>
+
+                    <p>
+                        We focus on beautiful
+                        flowers and thoughtful
+                        details to create
+                        meaningful arrangements
+                        for every occasion.
+                    </p>
+
+                </div>
+
+
+                <!-- FEATURE 3 -->
+                <div class="why-choose-card">
+
+                    <div class="why-choose-icon">
+                        💌
+                    </div>
+
+                    <h3>
+                        Personalised Customer Care
+                    </h3>
+
+                    <p>
+                        We aim to understand
+                        our customers' needs
+                        and help them choose
+                        the perfect flowers
+                        for their special moments.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERACTIVE MESSAGE BUTTON -->
+            <button
+                type="button"
+                class="about-message-btn"
+                id="aboutMessageButton"
+                aria-expanded="false"
+                aria-controls="aboutSpecialMessage">
+
+                DISCOVER OUR PROMISE ✦
+
+            </button>
+
+
+            <p
+                class="about-special-message"
+                id="aboutSpecialMessage"
+                role="status"
+                hidden>
+
+                Our promise is simple:
+                to create meaningful floral
+                experiences with love,
+                creativity and care.
+                Every bloom is thoughtfully
+                chosen to make your
+                special moments unforgettable.
+                🌷
+
+            </p>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+        <section class="closing">
+
+            <p class="script">
+                Made with Love
+            </p>
+
+            <h2>
+                Let Your Story Bloom with Us
+            </h2>
+
+            <p>
+                Celebrate life's beautiful
+                moments with flowers
+                thoughtfully created
+                just for you.
+            </p>
+
+            <a href="flowers.html" class="btn">
+
+                EXPLORE OUR FLOWERS
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>
+            Fleur de Luxe
+        </h2>
+
+        <p>
+            Where Every Bloom Tells a Story
+        </p>
+
+        <p>
+            Creating beautiful moments,
+            one flower at a time.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHARED WEBSITE JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- ABOUT PAGE JAVASCRIPT -->
+    <script>
+
+        const aboutMessageButton =
+            document.getElementById("aboutMessageButton");
+
+        const aboutSpecialMessage =
+            document.getElementById("aboutSpecialMessage");
+
+        aboutMessageButton.addEventListener("click", function() {
+
+            const isHidden = aboutSpecialMessage.hidden;
+
+            aboutSpecialMessage.hidden = !isHidden;
+
+            aboutMessageButton.setAttribute(
+                "aria-expanded",
+                String(isHidden)
+            );
+
+            aboutMessageButton.textContent = isHidden
+                ? "HIDE OUR PROMISE ✦"
+                : "DISCOVER OUR PROMISE ✦";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

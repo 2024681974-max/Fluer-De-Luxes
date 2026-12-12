@@ -1,0 +1,769 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Fleur de Luxe | Luxury Florist</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html">OCCASIONS</a>
+
+        <a href="gallery.html"
+           class="active"
+           aria-current="page">
+
+            GALLERY
+
+        </a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html">
+
+            CART (<span id="cart-count">0</span>)
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- GALLERY BANNER -->
+        <div class="page-banner gallery-banner">
+
+            <p>A WORLD OF FLORAL BEAUTY</p>
+
+            <h2>Our Floral Gallery</h2>
+
+            <p>CAPTURING BEAUTY IN EVERY BLOOM</p>
+
+        </div>
+
+
+        <!-- INTRODUCTION -->
+        <section class="gallery-intro">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    A Touch of Elegance
+                </p>
+
+                <h2>Moments in Bloom</h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+            <p>
+
+                Welcome to the Fleur de Luxe gallery.
+                Explore our beautiful floral inspiration,
+                from romantic bouquets to elegant arrangements
+                and unforgettable celebrations.
+                Every picture tells a story of beauty and love.
+
+            </p>
+
+        </section>
+
+
+        <!-- GALLERY COLLECTION -->
+        <section class="gallery-section">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    Our Floral Inspiration
+                </p>
+
+                <h2>
+                    Explore Our Beautiful Gallery
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <!-- FILTER BUTTONS -->
+            <div class="gallery-filters">
+
+                <button
+                    type="button"
+                    class="gallery-filter active"
+                    data-filter="all"
+                    aria-pressed="true">
+
+                    All Photos
+
+                </button>
+
+                <button
+                    type="button"
+                    class="gallery-filter"
+                    data-filter="bouquets"
+                    aria-pressed="false">
+
+                    Flower Bouquets
+
+                </button>
+
+                <button
+                    type="button"
+                    class="gallery-filter"
+                    data-filter="arrangements"
+                    aria-pressed="false">
+
+                    Floral Arrangements
+
+                </button>
+
+                <button
+                    type="button"
+                    class="gallery-filter"
+                    data-filter="occasions"
+                    aria-pressed="false">
+
+                    Special Occasions
+
+                </button>
+
+            </div>
+
+
+            <!-- PHOTO GRID -->
+            <div class="gallery-grid">
+
+
+                <!-- PHOTO 1 -->
+                <figure class="gallery-item"
+                        data-category="bouquets">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=1000&q=85"
+                        alt="Romantic red flowers"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Romantic Roses</h3>
+
+                        <p>Flower Bouquets</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 2 -->
+                <figure class="gallery-item"
+                        data-category="bouquets">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=1000&q=85"
+                        alt="Beautiful spring blooms"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Spring Elegance</h3>
+
+                        <p>Flower Bouquets</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 3 -->
+                <figure class="gallery-item"
+                        data-category="arrangements">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=1000&q=85"
+                        alt="Pastel floral arrangement"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Pastel Dreams</h3>
+
+                        <p>Floral Arrangements</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 4 -->
+                <figure class="gallery-item"
+                        data-category="occasions">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1000&q=85"
+                        alt="Romantic celebration flowers"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Forever in Bloom</h3>
+
+                        <p>Special Occasions</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 5 -->
+                <figure class="gallery-item"
+                        data-category="bouquets">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=1000&q=85"
+                        alt="Bright colourful flowers"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Sunshine Blooms</h3>
+
+                        <p>Flower Bouquets</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 6 -->
+                <figure class="gallery-item"
+                        data-category="arrangements">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1508610048659-a06b669e3321?auto=format&fit=crop&w=1000&q=85"
+                        alt="Garden flower arrangement"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Garden Grace</h3>
+
+                        <p>Floral Arrangements</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 7 -->
+                <figure class="gallery-item"
+                        data-category="occasions">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1487070183336-b863922373d4?auto=format&fit=crop&w=1000&q=85"
+                        alt="Elegant celebration flowers"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Timeless Celebration</h3>
+
+                        <p>Special Occasions</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 8 -->
+                <figure class="gallery-item"
+                        data-category="bouquets">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=1000&q=85"
+                        alt="Soft delicate flower bouquet"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Delicate Beauty</h3>
+
+                        <p>Flower Bouquets</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 9 -->
+                <figure class="gallery-item"
+                        data-category="arrangements">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=1000&q=85"
+                        alt="Lavender field at sunset"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Lavender Serenity</h3>
+
+                        <p>Floral Arrangements</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 10 -->
+                <figure class="gallery-item"
+                        data-category="occasions">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1468327768560-75b778cbb551?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fresh flowers for a celebration"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Joyful Moments</h3>
+
+                        <p>Special Occasions</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 11 -->
+                <figure class="gallery-item"
+                        data-category="arrangements">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=1000&q=85"
+                        alt="Fresh green botanical arrangement"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Natural Elegance</h3>
+
+                        <p>Floral Arrangements</p>
+
+                    </figcaption>
+
+                </figure>
+
+
+                <!-- PHOTO 12 -->
+                <figure class="gallery-item"
+                        data-category="occasions">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=1000&q=85"
+                        alt="Luxury floral celebration"
+                        loading="lazy">
+
+                    <figcaption>
+
+                        <h3>Luxury in Bloom</h3>
+
+                        <p>Special Occasions</p>
+
+                    </figcaption>
+
+                </figure>
+
+            </div>
+
+
+            <!-- NO RESULTS MESSAGE -->
+            <p id="gallery-no-results" hidden>
+
+                No photos found in this category.
+
+            </p>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+        <section class="closing">
+
+            <p class="script">
+                Inspired by Nature
+            </p>
+
+            <h2>
+                Let Your Floral Story Begin
+            </h2>
+
+            <p>
+
+                Inspired by our gallery?
+                Let us create something beautiful for you.
+
+            </p>
+
+            <a href="contact.html" class="btn">
+
+                CONTACT US
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Fleur de Luxe</h2>
+
+        <p>
+            Where Every Bloom Tells a Story
+        </p>
+
+        <p>
+            Creating beautiful moments,
+            one flower at a time.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- FULLSCREEN PHOTO VIEWER -->
+    <div
+        class="gallery-lightbox"
+        id="galleryLightbox"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Gallery image viewer"
+        hidden>
+
+        <button
+            class="lightbox-close"
+            type="button"
+            aria-label="Close image viewer">
+
+            &times;
+
+        </button>
+
+        <img id="lightboxImage" alt="">
+
+        <p id="lightboxCaption"></p>
+
+    </div>
+
+
+    <!-- SHARED WEBSITE JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- GALLERY JAVASCRIPT -->
+    <script>
+
+        /* =================================
+           1. GALLERY CATEGORY FILTER
+        ================================= */
+
+        const galleryButtons =
+            document.querySelectorAll(".gallery-filter");
+
+        const galleryItems =
+            document.querySelectorAll(".gallery-item");
+
+        const galleryNoResults =
+            document.getElementById("gallery-no-results");
+
+
+        galleryButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                const selected =
+                    button.dataset.filter;
+
+                let visibleCount = 0;
+
+
+                galleryButtons.forEach(function(item) {
+
+                    item.classList.remove("active");
+
+                    item.setAttribute(
+                        "aria-pressed",
+                        "false"
+                    );
+
+                });
+
+
+                button.classList.add("active");
+
+                button.setAttribute(
+                    "aria-pressed",
+                    "true"
+                );
+
+
+                galleryItems.forEach(function(item) {
+
+                    const show =
+                        selected === "all" ||
+                        item.dataset.category === selected;
+
+                    item.hidden = !show;
+
+                    if (show) {
+
+                        visibleCount++;
+
+                    }
+
+                });
+
+
+                galleryNoResults.hidden =
+                    visibleCount > 0;
+
+            });
+
+        });
+
+
+        /* =================================
+           2. FULLSCREEN PHOTO VIEWER
+        ================================= */
+
+        const lightbox =
+            document.getElementById("galleryLightbox");
+
+        const lightboxImage =
+            document.getElementById("lightboxImage");
+
+        const lightboxCaption =
+            document.getElementById("lightboxCaption");
+
+        const closeButton =
+            document.querySelector(".lightbox-close");
+
+        let previousFocus = null;
+
+
+        galleryItems.forEach(function(item) {
+
+            item.tabIndex = 0;
+
+            item.setAttribute(
+                "role",
+                "button"
+            );
+
+            item.setAttribute(
+                "aria-label",
+                "View " +
+                item.querySelector("h3").textContent
+            );
+
+
+            function openPhoto() {
+
+                previousFocus =
+                    document.activeElement;
+
+                const photo =
+                    item.querySelector("img");
+
+                lightboxImage.src =
+                    photo.src;
+
+                lightboxImage.alt =
+                    photo.alt;
+
+                lightboxCaption.textContent =
+                    item.querySelector("h3").textContent;
+
+                lightbox.hidden = false;
+
+                document.body.style.overflow =
+                    "hidden";
+
+                closeButton.focus();
+
+            }
+
+
+            item.addEventListener(
+                "click",
+                openPhoto
+            );
+
+
+            item.addEventListener("keydown", function(event) {
+
+                if (
+                    event.key === "Enter" ||
+                    event.key === " "
+                ) {
+
+                    event.preventDefault();
+
+                    openPhoto();
+
+                }
+
+            });
+
+        });
+
+
+        /* =================================
+           3. CLOSE PHOTO VIEWER
+        ================================= */
+
+        function closePhoto() {
+
+            lightbox.hidden = true;
+
+            lightboxImage.removeAttribute("src");
+
+            document.body.style.overflow = "";
+
+            if (previousFocus) {
+
+                previousFocus.focus();
+
+            }
+
+        }
+
+
+        closeButton.addEventListener(
+            "click",
+            closePhoto
+        );
+
+
+        lightbox.addEventListener("click", function(event) {
+
+            if (event.target === lightbox) {
+
+                closePhoto();
+
+            }
+
+        });
+
+
+        /* =================================
+           4. KEYBOARD CONTROLS
+        ================================= */
+
+        document.addEventListener("keydown", function(event) {
+
+            if (lightbox.hidden) return;
+
+
+            if (event.key === "Escape") {
+
+                closePhoto();
+
+            }
+
+
+            if (event.key === "Tab") {
+
+                event.preventDefault();
+
+                closeButton.focus();
+
+            }
+
+        });
+
+    </script>
+
+</body>
+
+</html>

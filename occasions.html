@@ -1,0 +1,531 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover beautiful flowers for weddings, birthdays, anniversaries, graduations, Mother's Day and sympathy occasions at Fleur de Luxe.">
+
+    <title>Fleur de Luxe | Luxury Florist</title>
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXISTING STYLESHEET -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- OCCASIONS PAGE STYLES -->
+    <style>
+        .occasion-collection {
+            padding: 70px 8%;
+            background: #fff8ef;
+        }
+
+        .occasion-collection-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .occasion-feature-card {
+            background: #ffffff;
+            border: 1px solid #e8d8c8;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(84,19,38,0.08);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .occasion-feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(84,19,38,0.15);
+        }
+
+        .occasion-feature-card img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .occasion-feature-content {
+            padding: 26px 23px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .occasion-feature-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: #541326;
+            margin: 0 0 14px;
+        }
+
+        .occasion-feature-content p {
+            font-family: 'Poppins', sans-serif;
+            color: #6a535a;
+            font-size: 13px;
+            line-height: 1.9;
+            margin-bottom: 22px;
+            flex: 1;
+        }
+
+        .occasion-enquire {
+            display: inline-block;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            padding: 12px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: background 0.3s ease;
+        }
+
+        .occasion-enquire:hover,
+        .occasion-enquire:focus-visible {
+            background: #290c18;
+            color: #ffffff;
+        }
+
+        .occasion-intro-text {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            line-height: 2;
+            color: #6a535a;
+        }
+
+        .occasion-cta {
+            text-align: center;
+            padding: 10px 0 30px;
+        }
+
+        @media (max-width: 900px) {
+            .occasion-collection-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .occasion-collection {
+                padding: 50px 6%;
+            }
+
+            .occasion-collection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .occasion-feature-card img {
+                height: 230px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .occasion-feature-card,
+            .occasion-enquire {
+                transition: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+    <div class="announcement">
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+    </div>
+
+    <!-- HEADER -->
+    <header>
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+    </header>
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html"
+           class="active"
+           aria-current="page">
+            OCCASIONS
+        </a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <!-- NEW CART LINK -->
+        <a href="cart.html">CART</a>
+
+    </nav>
+
+    <main>
+
+        <!-- PAGE BANNER -->
+        <div class="page-banner">
+
+            <p>
+                CELEBRATE LIFE'S BEAUTIFUL MOMENTS
+            </p>
+
+            <h2>
+                Flowers for Every Occasion
+            </h2>
+
+            <p>
+                THOUGHTFUL BLOOMS FOR MEANINGFUL MEMORIES
+            </p>
+
+        </div>
+
+        <!-- INTRODUCTION -->
+        <section class="occasion-collection">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    Every Moment Deserves Flowers
+                </p>
+
+                <h2>
+                    Celebrate with Fleur de Luxe
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+            <p class="occasion-intro-text">
+                Flowers have a special way of
+                expressing emotions and making
+                beautiful memories. Whether you
+                are celebrating love, friendship,
+                achievements or remembering
+                someone special, Fleur de Luxe
+                offers elegant floral selections
+                for every meaningful occasion.
+            </p>
+
+            <!-- SIX OCCASION CARDS -->
+            <div class="occasion-collection-grid">
+
+                <!-- 1. ANNIVERSARY -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1519378058457-4c29a0a2efac?auto=format&fit=crop&w=800&q=85"
+                        alt="Romantic roses for anniversaries"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Anniversary &amp; Romance
+                        </h3>
+
+                        <p>
+                            Celebrate love and
+                            unforgettable memories
+                            with romantic flowers.
+                            Express your affection
+                            through elegant roses
+                            and meaningful bouquets.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=0"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 2. BIRTHDAY -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=800&q=85"
+                        alt="Colourful flowers for birthdays"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Birthday Celebrations
+                        </h3>
+
+                        <p>
+                            Make someone's birthday
+                            brighter with cheerful
+                            flowers. Our beautiful
+                            arrangements bring joy,
+                            happiness and a special
+                            touch to the celebration.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=1"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 3. WEDDING -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=800&q=85"
+                        alt="Elegant wedding celebration flowers"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Weddings &amp; Engagements
+                        </h3>
+
+                        <p>
+                            Create unforgettable
+                            moments with romantic
+                            floral arrangements.
+                            From engagement bouquets
+                            to wedding decorations,
+                            flowers add elegance
+                            to your special day.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=2"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 4. GRADUATION -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1457089328109-e5d9bd499191?auto=format&fit=crop&w=800&q=85"
+                        alt="Bright flowers for a graduation celebration"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Graduation
+                        </h3>
+
+                        <p>
+                            Celebrate hard work
+                            and success with
+                            beautiful flowers.
+                            A thoughtful bouquet
+                            is a meaningful way
+                            to congratulate
+                            someone on their
+                            achievements.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=3"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 5. MOTHER'S DAY -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1525310072745-f49212b5ac6d?auto=format&fit=crop&w=800&q=85"
+                        alt="Soft flowers for Mother's Day"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Mother's Day
+                        </h3>
+
+                        <p>
+                            Show your love and
+                            appreciation with
+                            thoughtful flowers.
+                            Celebrate the
+                            kindness, care and
+                            unconditional love
+                            of someone special.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=4"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- 6. SYMPATHY -->
+                <article class="occasion-feature-card">
+
+                    <img
+                        src="https://images.unsplash.com/photo-1561181286-d3fee7d55364?auto=format&fit=crop&w=800&q=85"
+                        alt="Gentle floral arrangement"
+                        loading="lazy">
+
+                    <div class="occasion-feature-content">
+
+                        <h3>
+                            Sympathy &amp; Condolences
+                        </h3>
+
+                        <p>
+                            Express your sympathy
+                            and support with
+                            gentle, meaningful
+                            flowers. Thoughtful
+                            arrangements can
+                            offer comfort during
+                            difficult moments.
+                        </p>
+
+                        <!-- UPDATED BUTTON -->
+                        <a
+                            href="collection.html?occasion=5"
+                            class="occasion-enquire">
+                            VIEW BOUQUETS
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <!-- COLLECTION BUTTON -->
+            <div class="occasion-cta">
+
+                <a href="flowers.html" class="btn">
+                    EXPLORE OUR FLOWERS
+                </a>
+
+            </div>
+
+        </section>
+
+        <!-- CLOSING -->
+        <section class="closing">
+
+            <p class="script">
+                Made with Love
+            </p>
+
+            <h2>
+                Make Every Moment Bloom
+            </h2>
+
+            <p>
+                From joyful celebrations
+                to meaningful memories,
+                let our flowers express
+                what words cannot say.
+            </p>
+
+            <a href="contact.html" class="btn">
+                CONTACT US
+            </a>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>
+            Fleur de Luxe
+        </h2>
+
+        <p>
+            Where Every Bloom Tells a Story
+        </p>
+
+        <p>
+            Creating beautiful moments,
+            one flower at a time.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <!-- NEW CART LINK -->
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+        </div>
+
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Explore 14 beautiful flower collections at Fleur de Luxe, including roses, tulips, orchids and more.">
+
+    <title>Fleur de Luxe | Luxury Florist</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXTERNAL CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        .flower-stars {
+            color: #d6b476;
+            letter-spacing: 4px;
+            margin: 8px 0 12px;
+            font-size: 17px;
+        }
+
+        .product-card[hidden] {
+            display: none !important;
+        }
+
+        #noResults {
+            text-align: center;
+            color: #541326;
+            padding: 25px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #noResults[hidden] {
+            display: none !important;
+        }
+
+        .flower-result-count {
+            text-align: center;
+            color: #541326;
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            margin: 15px 0 25px;
+        }
+
+        /* BOUQUET COLLECTION BUTTON */
+
+        .browse-bouquets {
+            text-align: center;
+            margin: 30px auto 10px;
+        }
+
+        .browse-bouquets p {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+            color: #84646c;
+            margin-bottom: 20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT -->
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html"
+           class="active"
+           aria-current="page">
+
+            OUR FLOWERS
+
+        </a>
+
+        <a href="occasions.html">OCCASIONS</a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html">
+
+            CART (<span id="cart-count">0</span>)
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- PAGE BANNER -->
+        <section class="page-banner">
+
+            <p>DISCOVER OUR COLLECTION</p>
+
+            <h2>Our Flowers</h2>
+
+            <p>
+                BEAUTIFUL BLOOMS, TIMELESS ELEGANCE
+            </p>
+
+        </section>
+
+
+        <!-- COLLECTION INTRODUCTION -->
+        <section class="flower-intro">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    A Garden of Elegance
+                </p>
+
+                <h2>
+                    Discover Our Floral Collection
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+            <p style="text-align:center;">
+
+                Explore 14 beautiful flower selections,
+                thoughtfully chosen to bring love,
+                happiness and elegance to every occasion.
+
+            </p>
+
+
+            <!-- BROWSE BOUQUET COLLECTIONS -->
+            <div class="browse-bouquets">
+
+                <p>
+                    Looking for a specially arranged bouquet?
+                    Discover our beautiful bouquet collections
+                    for every occasion.
+                </p>
+
+                <a href="occasions.html" class="btn">
+
+                    EXPLORE BOUQUET COLLECTIONS
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- FLOWER CATALOGUE -->
+        <section class="flower-catalogue">
+
+            <div class="section-heading">
+
+                <p class="script">
+                    Handpicked with Love
+                </p>
+
+                <h2>
+                    Explore Our Flowers
+                </h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH BAR -->
+            <div class="flower-search">
+
+                <input
+                    type="search"
+                    id="flowerSearch"
+                    placeholder="Search your favourite flowers..."
+                    aria-label="Search flowers">
+
+            </div>
+
+
+            <!-- CATEGORY FILTERS -->
+            <div class="flower-filters"
+                 aria-label="Filter flower categories">
+
+                <button type="button"
+                        class="filter-btn active"
+                        data-filter="all"
+                        aria-pressed="true">
+
+                    All Flowers
+
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="romantic"
+                        aria-pressed="false">
+
+                    Romantic Blooms
+
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="cheerful"
+                        aria-pressed="false">
+
+                    Cheerful Blooms
+
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="elegant"
+                        aria-pressed="false">
+
+                    Elegant Blooms
+
+                </button>
+
+                <button type="button"
+                        class="filter-btn"
+                        data-filter="delicate"
+                        aria-pressed="false">
+
+                    Delicate Blooms
+
+                </button>
+
+            </div>
+
+
+            <p id="flowerResultCount"
+               class="flower-result-count"
+               role="status"
+               aria-live="polite">
+
+                Showing 14 flowers
+
+            </p>
+
+
+            <div class="flower-grid">
+
+                <!-- 1. ROYAL ROSES -->
+                <article class="flower-card product-card"
+                         data-category="romantic">
+
+                    <img
+                        src="roses.jpg"
+                        alt="Beautiful romantic roses"
+                        loading="lazy">
+
+                    <h3>Royal Roses</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Classic roses expressing deep love,
+                        passion and timeless romance.
+                    </p>
+
+                    <a href="collection.html?flower=roses"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 2. TIMELESS TULIPS -->
+                <article class="flower-card product-card"
+                         data-category="romantic">
+
+                    <img
+                        src="tulips.jpg"
+                        alt="Beautiful spring flowers"
+                        loading="lazy">
+
+                    <h3>Timeless Tulips</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Graceful tulips symbolising
+                        affection, happiness and new beginnings.
+                    </p>
+
+                    <a href="collection.html?flower=tulips"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 3. EXQUISITE ORCHIDS -->
+                <article class="flower-card product-card"
+                         data-category="elegant">
+
+                    <img
+                        src="orchids.jpg"
+                        alt="Elegant floral arrangement"
+                        loading="lazy">
+
+                    <h3>Exquisite Orchids</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Sophisticated orchids representing
+                        elegance, beauty and admiration.
+                    </p>
+
+                    <a href="collection.html?flower=orchids"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 4. CHARMING CARNATIONS -->
+                <article class="flower-card product-card"
+                         data-category="romantic">
+
+                    <img
+                        src="carnations.jpg"
+                        alt="Soft pastel flowers"
+                        loading="lazy">
+
+                    <h3>Charming Carnations</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Lovely carnations expressing
+                        gratitude, affection and appreciation.
+                    </p>
+
+                    <a href="collection.html?flower=carnations"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 5. PRECIOUS PEONIES -->
+                <article class="flower-card product-card"
+                         data-category="elegant">
+
+                    <img
+                        src="peonys.jpg"
+                        alt="Beautiful peony flowers"
+                        loading="lazy">
+
+                    <h3>Precious Peonies</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Luxurious peonies symbolising
+                        romance, prosperity and happiness.
+                    </p>
+
+                    <a href="collection.html?flower=peonies"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 6. SUNSHINE SUNFLOWERS -->
+                <article class="flower-card product-card"
+                         data-category="cheerful">
+
+                    <img
+                        src="sunflowers.jpg"
+                        alt="Bright yellow sunflowers"
+                        loading="lazy">
+
+                    <h3>Sunshine Sunflowers</h3>
+
+                    <div class="flower-stars"
+                         aria-hidden="true">
+                    </div>
+
+                    <p>
+                        Bright sunflowers bringing
+                        joy, positivity and warmth.
+                    </p>
+
+                    <a href="collection.html?flower=sunflowers"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 7. VELVET VIOLETS -->
+                <article class="flower-card product-card"
+                         data-category="delicate">
+
+                    <img
+                        src="violets.jpg"
+                        alt="Delicate purple and pink flowers"
+                        loading="lazy">
+
+                    <h3>Velvet Flowers</h3>
+
+<p>
+    Beautiful velvet flowers expressing
+    warmth, affection and unique elegance.
+</p>
+
+                    <a href="collection.html?flower=velvet"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 8. GOLDEN CHRYSANTHEMUMS -->
+                <article class="flower-card product-card"
+                         data-category="cheerful">
+
+                    <img
+                        src="chrysanthemums.jpg"
+                        alt="Colourful floral arrangement"
+                        loading="lazy">
+
+                    <h3>Golden Chrysanthemums</h3>
+
+                    <p>
+                        Cheerful chrysanthemums
+                        representing friendship,
+                        joy and optimism.
+                    </p>
+
+                    <a href="collection.html?flower=chrysanthemums"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 9. DARLING DAISIES -->
+                <article class="flower-card product-card"
+                         data-category="cheerful">
+
+                    <img
+                        src="daisys.jpg"
+                        alt="Fresh spring flowers"
+                        loading="lazy">
+
+                    <h3>Darling Daisies</h3>
+
+                    <p>
+                        Sweet daisies symbolising
+                        innocence, happiness
+                        and new beginnings.
+                    </p>
+
+                    <a href="collection.html?flower=daisies"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 10. HEAVENLY HYDRANGEAS -->
+                <article class="flower-card product-card"
+                         data-category="elegant">
+
+                    <img
+                        src="hydrangeas.jpg"
+                        alt="Soft floral blooms"
+                        loading="lazy">
+
+                    <h3>Heavenly Hydrangeas</h3>
+
+                    <p>
+                        Beautiful hydrangeas expressing
+                        heartfelt gratitude,
+                        elegance and appreciation.
+                    </p>
+
+                    <a href="collection.html?flower=hydrangeas"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 11. LOVELY LILIES -->
+                <article class="flower-card product-card"
+                         data-category="elegant">
+
+                    <img
+                        src="lilys.jpg"
+                        alt="Elegant flowers"
+                        loading="lazy">
+
+                    <h3>Lovely Lilies</h3>
+
+                    <p>
+                        Graceful lilies representing
+                        purity, elegance
+                        and sincere admiration.
+                    </p>
+
+                    <a href="collection.html?flower=lilies"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 12. GRACEFUL GYPSOPHILA -->
+                <article class="flower-card product-card"
+                         data-category="delicate">
+
+                    <img
+                        src="gypsophilas.jpg"
+                        alt="Soft wedding flowers"
+                        loading="lazy">
+
+                    <h3>Graceful Gypsophila</h3>
+
+                    <p>
+                        Delicate baby's breath
+                        symbolising everlasting love,
+                        purity and tenderness.
+                    </p>
+
+                    <a href="collection.html?flower=gypsophila"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 13. LOVELY LAVENDER -->
+                <article class="flower-card product-card"
+                         data-category="delicate">
+
+                    <img
+                        src="lavendars.jpg"
+                        alt="Purple lavender flowers"
+                        loading="lazy">
+
+                    <h3>Lovely Lavender</h3>
+
+                    <p>
+                        Fragrant lavender representing
+                        peace, calmness
+                        and timeless beauty.
+                    </p>
+
+                    <a href="collection.html?flower=lavender"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+
+                <!-- 14. EVERGREEN EUCALYPTUS -->
+                <article class="flower-card product-card"
+                         data-category="delicate">
+
+                    <img
+                        src="eucalyptuss.jpg"
+                        alt="Natural greenery and floral arrangement"
+                        loading="lazy">
+
+                    <h3>Evergreen Eucalyptus</h3>
+
+                    <p>
+                        Fresh eucalyptus greenery
+                        adding natural elegance,
+                        freshness and simplicity.
+                    </p>
+
+                    <a href="collection.html?flower=eucalyptus"
+                       class="product-btn">
+
+                        VIEW BOUQUET
+
+                    </a>
+
+                </article>
+
+            </div>
+
+
+            <!-- NO RESULTS MESSAGE -->
+            <p id="noResults" hidden>
+
+                No flowers found. Please try
+                another search or category.
+
+            </p>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+        <section class="closing">
+
+            <p class="script">
+                Made with Love
+            </p>
+
+            <h2>
+                Let Your Story Bloom with Us
+            </h2>
+
+            <p>
+                Discover the perfect flowers
+                to celebrate your special moments.
+            </p>
+
+            <a href="contact.html" class="btn">
+
+                CONTACT US
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer>
+
+        <h2>Fleur de Luxe</h2>
+
+        <p>
+            Where Every Bloom Tells a Story
+        </p>
+
+        <p>
+            Creating beautiful moments,
+            one flower at a time.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- SHARED WEBSITE JAVASCRIPT -->
+    <script src="script.js"></script>
+
+
+    <!-- SEARCH AND FILTER JAVASCRIPT -->
+    <script>
+
+        const flowerSearch =
+            document.getElementById("flowerSearch");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const flowerCards =
+            document.querySelectorAll(".product-card");
+
+        const noResults =
+            document.getElementById("noResults");
+
+        const resultCount =
+            document.getElementById("flowerResultCount");
+
+        let activeCategory = "all";
+
+
+        function filterFlowers() {
+
+            const searchText =
+                flowerSearch.value.trim().toLowerCase();
+
+            let visibleCount = 0;
+
+            flowerCards.forEach(function(card) {
+
+                const flowerName =
+                    card.querySelector("h3")
+                        .textContent.toLowerCase();
+
+                const flowerDescription =
+                    card.querySelector("p")
+                        .textContent.toLowerCase();
+
+                const category =
+                    card.dataset.category;
+
+                const matchesSearch =
+                    flowerName.includes(searchText) ||
+                    flowerDescription.includes(searchText);
+
+                const matchesCategory =
+                    activeCategory === "all" ||
+                    category === activeCategory;
+
+                const shouldShow =
+                    matchesSearch && matchesCategory;
+
+                card.hidden = !shouldShow;
+
+                if (shouldShow) {
+
+                    visibleCount++;
+
+                }
+
+            });
+
+            noResults.hidden = visibleCount !== 0;
+
+            resultCount.textContent =
+                "Showing " + visibleCount +
+                (visibleCount === 1
+                    ? " flower"
+                    : " flowers");
+
+        }
+
+
+        flowerSearch.addEventListener(
+            "input",
+            filterFlowers
+        );
+
+
+        filterButtons.forEach(function(button) {
+
+            button.addEventListener("click", function() {
+
+                activeCategory =
+                    button.dataset.filter;
+
+                filterButtons.forEach(function(btn) {
+
+                    const isActive =
+                        btn === button;
+
+                    btn.classList.toggle(
+                        "active",
+                        isActive
+                    );
+
+                    btn.setAttribute(
+                        "aria-pressed",
+                        String(isActive)
+                    );
+
+                });
+
+                filterFlowers();
+
+            });
+
+        });
+
+        filterFlowers();
+
+    </script>
+
+</body>
+
+</html>

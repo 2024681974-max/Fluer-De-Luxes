@@ -1,0 +1,2136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Review your selected bouquets and gifts at Fleur de Luxe.">
+
+    <title>Shopping Cart | Fleur de Luxe</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXISTING STYLESHEET -->
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* SHOPPING CART SECTION */
+
+        .cart-section {
+            background: #fff8ef;
+            padding: 60px 8%;
+            min-height: 500px;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .cart-section * {
+            box-sizing: border-box;
+        }
+
+        .cart-breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            font-size: 12px;
+            color: #6a535a;
+        }
+
+        .cart-breadcrumb a {
+            color: #541326;
+            text-decoration: none;
+        }
+
+        .cart-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .cart-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+            gap: 30px;
+            max-width: 1200px;
+            margin: 40px auto;
+            align-items: start;
+        }
+
+
+        /* SHOPPING CART ITEMS */
+
+        .cart-items-container {
+            min-width: 0;
+        }
+
+        .cart-heading {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: #541326;
+            margin-bottom: 20px;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 145px minmax(0, 1fr);
+            gap: 22px;
+            background: #ffffff;
+            border: 1px solid #e8d8c8;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(84,19,38,0.06);
+        }
+
+        .cart-item-image img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 7px;
+            display: block;
+        }
+
+        .cart-item-details {
+            min-width: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .cart-item-details h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 23px;
+            color: #541326;
+            margin: 0 0 10px;
+        }
+
+        .cart-item-details h3 a {
+            color: #541326;
+            text-decoration: none;
+        }
+
+        .cart-item-details h3 a:hover {
+            text-decoration: underline;
+        }
+
+        .cart-item-flowers {
+            font-size: 12px;
+            color: #6a535a;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-occasion {
+            font-size: 10px;
+            color: #a27b45;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .cart-item-price {
+            font-family: 'Playfair Display', serif;
+            font-size: 19px;
+            font-weight: 600;
+            color: #541326;
+            margin: 10px 0;
+        }
+
+
+        /* GIFT ADD-ONS */
+
+        .cart-addon-box {
+            background: #fff8ef;
+            border: 1px solid #e8d8c8;
+            padding: 12px;
+            border-radius: 5px;
+            margin: 12px 0;
+            font-size: 11px;
+            color: #6a535a;
+            line-height: 1.9;
+        }
+
+        .cart-addon-box strong {
+            color: #541326;
+        }
+
+        .cart-message {
+            background: #fff8ef;
+            padding: 12px;
+            border-left: 3px solid #d6b476;
+            margin: 12px 0;
+            font-size: 11px;
+            color: #6a535a;
+            line-height: 1.8;
+            white-space: pre-wrap;
+        }
+
+        .cart-message strong {
+            color: #541326;
+        }
+
+
+        /* QUANTITY CONTROLS */
+
+        .cart-item-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 18px;
+        }
+
+        .cart-quantity {
+            display: flex;
+            align-items: center;
+            border: 1px solid #d6b476;
+            background: #ffffff;
+        }
+
+        .cart-quantity button {
+            width: 35px;
+            height: 35px;
+            border: none;
+            background: #541326;
+            color: #ffffff;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        .cart-quantity button:hover {
+            background: #290c18;
+        }
+
+        .cart-quantity button:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+        }
+
+        .cart-quantity span {
+            width: 38px;
+            text-align: center;
+            font-size: 13px;
+            color: #541326;
+        }
+
+        .cart-item-total {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            color: #541326;
+        }
+
+        .remove-item {
+            border: none;
+            background: transparent;
+            color: #8b3548;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 5px 0;
+            margin-top: 12px;
+        }
+
+        .remove-item:hover {
+            color: #290c18;
+        }
+
+
+        /* ORDER SUMMARY */
+
+        .order-summary {
+            background: #ffffff;
+            border: 1px solid #d6b476;
+            border-radius: 10px;
+            padding: 28px;
+            position: sticky;
+            top: 25px;
+            box-shadow: 0 5px 15px rgba(84,19,38,0.06);
+        }
+
+        .order-summary h2 {
+            font-family: 'Playfair Display', serif;
+            color: #541326;
+            font-size: 26px;
+            margin: 0 0 25px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            font-size: 12px;
+            color: #6a535a;
+            margin: 18px 0;
+        }
+
+        .summary-row span:last-child {
+            text-align: right;
+        }
+
+        .summary-divider {
+            border: none;
+            border-top: 1px solid #e0cdb6;
+            margin: 22px 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            color: #541326;
+            margin-bottom: 25px;
+        }
+
+        .summary-total span {
+            font-size: 14px;
+        }
+
+        .summary-total strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+        }
+
+        .summary-note {
+            font-size: 11px;
+            line-height: 1.9;
+            color: #6a535a;
+            margin-bottom: 20px;
+        }
+
+
+        /* CHECKOUT BUTTON */
+
+        .checkout-button {
+            display: block;
+            width: 100%;
+            padding: 15px 12px;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        .checkout-button:hover {
+            background: #290c18;
+        }
+
+        .continue-shopping-button {
+            display: block;
+            padding: 14px 12px;
+            border: 1px solid #541326;
+            color: #541326;
+            text-decoration: none;
+            text-align: center;
+            font-size: 11px;
+            letter-spacing: 1px;
+            margin-top: 12px;
+            transition: 0.3s ease;
+        }
+
+        .continue-shopping-button:hover {
+            background: #541326;
+            color: #ffffff;
+        }
+
+        .clear-cart-button {
+            background: transparent;
+            border: none;
+            color: #8b3548;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            text-decoration: underline;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+
+        /* EMPTY SHOPPING CART */
+
+        .empty-cart {
+            max-width: 650px;
+            margin: 50px auto;
+            padding: 50px 25px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e8d8c8;
+            border-radius: 12px;
+        }
+
+        .empty-cart-icon {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+
+        .empty-cart h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #541326;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #6a535a;
+            margin-bottom: 25px;
+        }
+
+        .empty-cart a {
+            display: inline-block;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            padding: 14px 25px;
+            text-decoration: none;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .empty-cart a:hover {
+            background: #290c18;
+        }
+
+
+        /* STATUS MESSAGE */
+
+        .cart-status {
+            max-width: 1200px;
+            margin: 15px auto;
+            color: #541326;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        .cart-section button:focus-visible,
+        .cart-section a:focus-visible {
+            outline: 2px solid #541326;
+            outline-offset: 4px;
+        }
+
+
+        /* ======================================
+           LUXURY CONFIRMATION POPUP
+        ====================================== */
+
+        #luxuryConfirm {
+            box-sizing: border-box;
+            position: fixed;
+            inset: 0;
+            margin: auto;
+            width: min(440px, calc(100% - 32px));
+            max-height: calc(100% - 32px);
+            overflow: auto;
+            padding: 38px 28px 30px;
+            background: #fff8ef;
+            color: #541326;
+            border: 1px solid #d6b476;
+            border-radius: 14px;
+            box-shadow: 0 24px 80px rgba(41,12,24,0.3);
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        #luxuryConfirm[open] {
+            animation: luxuryEntrance 0.25s ease-out;
+        }
+
+        #luxuryConfirm::backdrop {
+            background: rgba(41,12,24,0.58);
+            backdrop-filter: blur(5px);
+        }
+
+        @keyframes luxuryEntrance {
+
+            from {
+                opacity: 0;
+                transform: translateY(12px) scale(0.97);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+
+        }
+
+
+        /* CLOSE POPUP BUTTON */
+
+        .luxury-close {
+            position: absolute;
+            top: 10px;
+            right: 14px;
+            border: none;
+            background: transparent;
+            color: #541326;
+            font-size: 25px;
+            cursor: pointer;
+            padding: 5px 9px;
+        }
+
+
+        /* SHOPPING BAG ICON */
+
+        .luxury-icon {
+            display: grid;
+            place-items: center;
+            width: 64px;
+            height: 64px;
+            border: 1px solid #d6b476;
+            border-radius: 50%;
+            margin: 0 auto 18px;
+        }
+
+        .luxury-brand {
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #88652f;
+        }
+
+
+        /* POPUP TITLE */
+
+        #luxuryTitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 29px;
+            font-weight: 500;
+            line-height: 1.25;
+            margin: 14px 0;
+            color: #541326;
+        }
+
+        #luxuryMessage {
+            font-size: 13px;
+            line-height: 1.8;
+            color: #6a535a;
+            margin: 0;
+        }
+
+        .luxury-ornament {
+            color: #a27b45;
+            margin: 22px 0;
+        }
+
+
+        /* POPUP BUTTONS */
+
+        .luxury-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .luxury-actions button {
+            flex: 1 1 140px;
+            padding: 13px 10px;
+            border: 1px solid #d6b476;
+            border-radius: 4px;
+            font: 500 11px 'Poppins', sans-serif;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        #luxuryCancel {
+            background: transparent;
+            color: #541326;
+        }
+
+        #luxuryCancel:hover {
+            background: #f0e2d6;
+        }
+
+        #luxuryAccept {
+            background: #541326;
+            color: #fff8ef;
+        }
+
+        #luxuryAccept:hover {
+            background: #290c18;
+        }
+
+        #luxuryConfirm button:focus-visible {
+            outline: 2px solid #541326;
+            outline-offset: 3px;
+        }
+
+
+        /* RESPONSIVE DESIGN */
+
+        @media (max-width: 950px) {
+
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+
+            .order-summary {
+                position: static;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .cart-section {
+                padding: 40px 5%;
+            }
+
+            .cart-item {
+                grid-template-columns: 95px minmax(0, 1fr);
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .cart-item-image img {
+                height: 135px;
+            }
+
+            .cart-item-details h3 {
+                font-size: 19px;
+            }
+
+            .cart-item-price {
+                font-size: 16px;
+            }
+
+            .cart-item-total {
+                font-size: 17px;
+            }
+
+            .order-summary {
+                padding: 22px;
+            }
+
+            .summary-total strong {
+                font-size: 22px;
+            }
+
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .checkout-button,
+            .continue-shopping-button {
+                transition: none;
+            }
+
+            #luxuryConfirm[open] {
+                animation: none;
+            }
+
+            .luxury-actions button {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+            Where Every Bloom Tells a Story
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html">OCCASIONS</a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html"
+           class="active"
+           aria-current="page">
+
+            CART (<span id="cart-count">0</span>)
+
+        </a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- PAGE BANNER -->
+
+        <div class="page-banner">
+
+            <p>YOUR BEAUTIFUL SELECTIONS</p>
+
+            <h2>Shopping Cart</h2>
+
+            <p>A LITTLE LUXURY FOR SOMEONE SPECIAL</p>
+
+        </div>
+
+
+        <!-- SHOPPING CART SECTION -->
+
+        <section class="cart-section">
+
+            <!-- BREADCRUMB -->
+
+            <div class="cart-breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                /
+
+                <span>Shopping Cart</span>
+
+            </div>
+
+
+            <!-- SECTION HEADING -->
+
+            <div class="section-heading">
+
+                <p class="script">
+                    Selected with Love
+                </p>
+
+                <h2>Your Floral Selections</h2>
+
+                <div class="ornament">
+                    ❀ ✦ ❀
+                </div>
+
+            </div>
+
+
+            <!-- STATUS MESSAGE -->
+
+            <p class="cart-status"
+               id="cart-status"
+               role="status">
+            </p>
+
+
+            <!-- EMPTY CART -->
+
+            <div class="empty-cart"
+                 id="empty-cart"
+                 hidden>
+
+                <div class="empty-cart-icon"
+                     aria-hidden="true">
+
+                    💐
+
+                </div>
+
+                <h2>Your Cart Is Empty</h2>
+
+                <p>
+                    Your beautiful floral journey
+                    starts here. Discover our elegant
+                    bouquets and find the perfect gift
+                    for someone special.
+                </p>
+
+                <a href="occasions.html">
+
+                    EXPLORE OUR BOUQUETS
+
+                </a>
+
+            </div>
+
+
+            <!-- CART LAYOUT -->
+
+            <div class="cart-layout"
+                 id="cart-layout"
+                 hidden>
+
+
+                <!-- LEFT SIDE: CART ITEMS -->
+
+                <div class="cart-items-container">
+
+                    <h2 class="cart-heading">
+
+                        Your Bouquets
+                        (<span id="item-count">0</span>)
+
+                    </h2>
+
+                    <div id="cart-items">
+
+                        <!-- Selected products appear here -->
+
+                    </div>
+
+                    <button type="button"
+                            class="clear-cart-button"
+                            id="clear-cart">
+
+                        Clear Shopping Cart
+
+                    </button>
+
+                </div>
+
+
+                <!-- RIGHT SIDE: ORDER SUMMARY -->
+
+                <aside class="order-summary">
+
+                    <h2>Order Summary</h2>
+
+                    <div class="summary-row">
+
+                        <span>Total Bouquets</span>
+
+                        <span id="summary-quantity">
+                            0
+                        </span>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Bouquet Subtotal</span>
+
+                        <span id="summary-subtotal">
+                            RM 0.00
+                        </span>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Gift Add-ons</span>
+
+                        <span id="summary-addons">
+                            RM 0.00
+                        </span>
+
+                    </div>
+
+                    <div class="summary-row">
+
+                        <span>Delivery</span>
+
+                        <span>
+                            To be confirmed
+                        </span>
+
+                    </div>
+
+                    <hr class="summary-divider">
+
+                    <div class="summary-total">
+
+                        <span>Estimated Total</span>
+
+                        <strong id="summary-total"
+                                aria-live="polite">
+
+                            RM 0.00
+
+                        </strong>
+
+                    </div>
+
+                    <p class="summary-note">
+
+                        Delivery charges and flower
+                        availability will be confirmed
+                        during the order enquiry.
+
+                        No online payment is required
+                        at this stage.
+
+                    </p>
+
+                    <button type="button"
+                            class="checkout-button"
+                            id="checkout-button">
+
+                        PROCEED TO ORDER ENQUIRY
+
+                    </button>
+
+                    <a href="occasions.html"
+                       class="continue-shopping-button">
+
+                        ← CONTINUE SHOPPING
+
+                    </a>
+
+                </aside>
+
+            </div>
+
+
+            <noscript>
+
+                <p>
+                    Please enable JavaScript to use
+                    your shopping cart.
+                </p>
+
+            </noscript>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+
+        <section class="closing">
+
+            <p class="script">
+                Beautifully Given, Forever Remembered
+            </p>
+
+            <h2>
+                Make Someone's Day Bloom
+            </h2>
+
+            <p>
+                Every bouquet carries a special message.
+                Let Fleur de Luxe help you express
+                your love and appreciation.
+            </p>
+
+            <a href="occasions.html" class="btn">
+
+                EXPLORE MORE BOUQUETS
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Fleur de Luxe</h2>
+
+        <p>
+            Where Every Bloom Tells a Story
+        </p>
+
+        <p>
+            Creating beautiful moments,
+            one flower at a time.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- ======================================
+         LUXURY CONFIRMATION POPUP
+    ======================================= -->
+
+    <dialog id="luxuryConfirm"
+            aria-labelledby="luxuryTitle"
+            aria-describedby="luxuryMessage">
+
+
+        <!-- CLOSE BUTTON -->
+
+        <button type="button"
+                class="luxury-close"
+                id="luxuryClose"
+                aria-label="Close">
+
+            &times;
+
+        </button>
+
+
+        <!-- SHOPPING BAG ICON -->
+
+        <div class="luxury-icon"
+             aria-hidden="true">
+
+            <svg width="30"
+                 height="30"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="#541326"
+                 stroke-width="1.4"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <path d="M6 3h12l3 5v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/>
+
+                <path d="M3 8h18"/>
+
+                <path d="M16 11a4 4 0 0 1-8 0"/>
+
+            </svg>
+
+        </div>
+
+
+        <!-- BRAND NAME -->
+
+        <div class="luxury-brand">
+
+            ✦ FLEUR DE LUXE ✦
+
+        </div>
+
+
+        <!-- POPUP TITLE -->
+
+        <h2 id="luxuryTitle">
+
+            Clear Your Shopping Bag?
+
+        </h2>
+
+
+        <!-- POPUP MESSAGE -->
+
+        <p id="luxuryMessage"></p>
+
+
+        <!-- DECORATION -->
+
+        <div class="luxury-ornament"
+             aria-hidden="true">
+
+            ──── ❀ ────
+
+        </div>
+
+
+        <!-- POPUP BUTTONS -->
+
+        <div class="luxury-actions">
+
+            <button type="button"
+                    id="luxuryCancel"
+                    autofocus>
+
+                KEEP MY BLOOMS
+
+            </button>
+
+            <button type="button"
+                    id="luxuryAccept">
+
+                CLEAR BAG
+
+            </button>
+
+        </div>
+
+    </dialog>
+
+
+    <!-- ======================================
+         SHOPPING CART JAVASCRIPT
+    ======================================= -->
+
+    <script>
+
+        const CART_KEY = "fleurDeLuxeCart";
+
+        const occasionNames = [
+
+            "Anniversary & Romance",
+            "Birthday Celebrations",
+            "Weddings & Engagements",
+            "Graduation",
+            "Mother's Day",
+            "Sympathy & Condolences"
+
+        ];
+
+
+        /* ======================================
+           LUXURY CONFIRMATION FUNCTION
+        ====================================== */
+
+        const luxuryDialog =
+            document.getElementById("luxuryConfirm");
+
+        const luxuryAccept =
+            document.getElementById("luxuryAccept");
+
+        const luxuryCancel =
+            document.getElementById("luxuryCancel");
+
+
+        function luxuryConfirm(title, message, buttonText) {
+
+            document.getElementById(
+                "luxuryTitle"
+            ).textContent = title;
+
+            document.getElementById(
+                "luxuryMessage"
+            ).textContent = message;
+
+            luxuryAccept.textContent = buttonText;
+
+            luxuryDialog.returnValue = "cancel";
+
+            return new Promise(function(resolve) {
+
+                luxuryDialog.addEventListener(
+                    "close",
+                    function() {
+
+                        resolve(
+                            luxuryDialog.returnValue === "confirm"
+                        );
+
+                    },
+                    { once: true }
+                );
+
+                luxuryDialog.showModal();
+
+                luxuryCancel.focus();
+
+            });
+
+        }
+
+
+        /* CONFIRM BUTTON */
+
+        luxuryAccept.addEventListener("click", function() {
+
+            luxuryDialog.close("confirm");
+
+        });
+
+
+        /* CANCEL BUTTON */
+
+        luxuryCancel.addEventListener("click", function() {
+
+            luxuryDialog.close("cancel");
+
+        });
+
+
+        /* CLOSE BUTTON */
+
+        document.getElementById(
+            "luxuryClose"
+        ).addEventListener("click", function() {
+
+            luxuryDialog.close("cancel");
+
+        });
+
+
+        /* CLOSE USING ESCAPE KEY */
+
+        luxuryDialog.addEventListener("cancel", function(event) {
+
+            event.preventDefault();
+
+            luxuryDialog.close("cancel");
+
+        });
+
+
+        /* CLOSE WHEN CLICKING OUTSIDE */
+
+        luxuryDialog.addEventListener("click", function(event) {
+
+            const rect =
+                luxuryDialog.getBoundingClientRect();
+
+            if (
+                event.target === luxuryDialog &&
+                (
+                    event.clientX < rect.left ||
+                    event.clientX > rect.right ||
+                    event.clientY < rect.top ||
+                    event.clientY > rect.bottom
+                )
+            ) {
+
+                luxuryDialog.close("cancel");
+
+            }
+
+        });
+
+
+        /* ======================================
+           READ SHOPPING CART
+        ====================================== */
+
+        function getCart() {
+
+            try {
+
+                const savedCart = JSON.parse(
+                    localStorage.getItem(CART_KEY) || "[]"
+                );
+
+                return Array.isArray(savedCart)
+                    ? savedCart.filter(function(item) {
+
+                        return item &&
+                            typeof item === "object" &&
+                            item.cartId &&
+                            Number.isFinite(Number(item.price)) &&
+                            Number(item.price) >= 0 &&
+                            Number.isInteger(Number(item.quantity)) &&
+                            Number(item.quantity) >= 1 &&
+                            Number(item.quantity) <= 20;
+
+                    })
+                    : [];
+
+            } catch (error) {
+
+                return [];
+
+            }
+
+        }
+
+        let cart = getCart();
+
+
+        /* SAVE SHOPPING CART */
+
+        function saveCart() {
+
+            try {
+
+                localStorage.setItem(
+                    CART_KEY,
+                    JSON.stringify(cart)
+                );
+
+                return true;
+
+            } catch (error) {
+
+                cart = getCart();
+
+                renderCart();
+
+                alert(
+                    "Unable to save your shopping cart. " +
+                    "Please enable browser storage."
+                );
+
+                return false;
+
+            }
+
+        }
+
+
+        /* FORMAT PRICE */
+
+        function formatPrice(price) {
+
+            return "RM " + Number(price).toFixed(2);
+
+        }
+
+
+        /* ESCAPE TEXT FOR SAFE DISPLAY */
+
+        function escapeHTML(value) {
+
+            return String(value ?? "")
+
+                .replace(/&/g, "&amp;")
+
+                .replace(/</g, "&lt;")
+
+                .replace(/>/g, "&gt;")
+
+                .replace(/"/g, "&quot;")
+
+                .replace(/'/g, "&#39;");
+
+        }
+
+
+        /* CALCULATE ADD-ON PRICE */
+
+        function calculateAddonTotal(item) {
+
+            if (!Array.isArray(item.addons)) {
+
+                return 0;
+
+            }
+
+            return item.addons.reduce(
+                function(total, addon) {
+
+                    const price = Number(addon?.price);
+
+                    return total +
+                        (Number.isFinite(price) && price >= 0
+                            ? price
+                            : 0);
+
+                }, 0
+            );
+
+        }
+
+
+        /* CALCULATE INDIVIDUAL PRODUCT TOTAL */
+
+        function calculateItemTotal(item) {
+
+            return (
+
+                Number(item.price) +
+
+                calculateAddonTotal(item)
+
+            ) * Number(item.quantity);
+
+        }
+
+
+        /* UPDATE CART STATUS */
+
+        function showStatus(message) {
+
+            document.getElementById(
+                "cart-status"
+            ).textContent = message;
+
+        }
+
+
+        /* ======================================
+           DISPLAY SHOPPING CART
+        ====================================== */
+
+        function renderCart() {
+
+            const cartItems =
+                document.getElementById("cart-items");
+
+            const cartLayout =
+                document.getElementById("cart-layout");
+
+            const emptyCart =
+                document.getElementById("empty-cart");
+
+            cartItems.innerHTML = "";
+
+
+            const totalQuantity = cart.reduce(
+                function(total, item) {
+
+                    return total + Number(item.quantity);
+
+                }, 0
+            );
+
+
+            document.getElementById(
+                "cart-count"
+            ).textContent = totalQuantity;
+
+            document.getElementById(
+                "item-count"
+            ).textContent = totalQuantity;
+
+
+            /* EMPTY CART CHECK */
+
+            if (cart.length === 0) {
+
+                cartLayout.hidden = true;
+
+                emptyCart.hidden = false;
+
+                return;
+
+            }
+
+            cartLayout.hidden = false;
+
+            emptyCart.hidden = true;
+
+
+            /* DISPLAY EACH PRODUCT */
+
+            cart.forEach(function(item) {
+
+                const article =
+                    document.createElement("article");
+
+                article.className = "cart-item";
+
+                const occasionName =
+                    occasionNames[item.occasion]
+                    || "Special Occasions";
+
+                const addons = Array.isArray(item.addons)
+                    ? item.addons.filter(Boolean)
+                    : [];
+
+                let addonsHTML = "";
+
+
+                /* DISPLAY GIFT ADD-ONS */
+
+                if (addons.length > 0) {
+
+                    addonsHTML = `
+
+                        <div class="cart-addon-box">
+
+                            <strong>
+                                Gift Add-ons (per bouquet)
+                            </strong>
+
+                            ${addons.map(function(addon) {
+
+                                return `
+
+                                    <div>
+
+                                        ✦ ${escapeHTML(addon.name)}
+
+                                        — ${formatPrice(addon.price)}
+
+                                    </div>
+
+                                `;
+
+                            }).join("")}
+
+                        </div>
+
+                    `;
+
+                }
+
+
+                /* DISPLAY GIFT MESSAGE */
+
+                let messageHTML = "";
+
+                if (item.message) {
+
+                    messageHTML = `
+
+                        <div class="cart-message"><strong>Gift Message:</strong>
+
+${escapeHTML(item.message)}</div>
+
+                    `;
+
+                }
+
+
+                /* PRODUCT CARD */
+
+                article.innerHTML = `
+
+                    <div class="cart-item-image">
+
+                        <a href="product.html?id=${encodeURIComponent(item.productId)}">
+
+                            <img src="${escapeHTML(item.image)}"
+                                 alt="${escapeHTML(item.name)}"
+                                 loading="lazy">
+
+                        </a>
+
+                    </div>
+
+
+                    <div class="cart-item-details">
+
+                        <p class="cart-item-occasion">
+
+                            ${escapeHTML(occasionName)}
+
+                        </p>
+
+                        <h3>
+
+                            <a href="product.html?id=${encodeURIComponent(item.productId)}">
+
+                                ${escapeHTML(item.name)}
+
+                            </a>
+
+                        </h3>
+
+                        <p class="cart-item-flowers">
+
+                            ${escapeHTML(item.flowers)}
+
+                        </p>
+
+                        <p class="cart-item-price">
+
+                            ${formatPrice(item.price)}
+
+                        </p>
+
+                        ${addonsHTML}
+
+                        ${messageHTML}
+
+
+                        <div class="cart-item-actions">
+
+                            <div class="cart-quantity">
+
+                                <button type="button"
+                                        data-action="decrease"
+                                        data-id="${escapeHTML(item.cartId)}"
+                                        aria-label="Decrease quantity of ${escapeHTML(item.name)}"
+                                        ${Number(item.quantity) <= 1 ? "disabled" : ""}>
+
+                                    −
+
+                                </button>
+
+                                <span>
+
+                                    ${Number(item.quantity)}
+
+                                </span>
+
+                                <button type="button"
+                                        data-action="increase"
+                                        data-id="${escapeHTML(item.cartId)}"
+                                        aria-label="Increase quantity of ${escapeHTML(item.name)}"
+                                        ${Number(item.quantity) >= 20 ? "disabled" : ""}>
+
+                                    +
+
+                                </button>
+
+                            </div>
+
+                            <span class="cart-item-total">
+
+                                ${formatPrice(calculateItemTotal(item))}
+
+                            </span>
+
+                        </div>
+
+
+                        <button type="button"
+                                class="remove-item"
+                                data-action="remove"
+                                data-id="${escapeHTML(item.cartId)}">
+
+                            Remove Item
+
+                        </button>
+
+                    </div>
+
+                `;
+
+                cartItems.appendChild(article);
+
+            });
+
+            updateSummary();
+
+        }
+
+
+        /* ======================================
+           UPDATE ORDER SUMMARY
+        ====================================== */
+
+        function updateSummary() {
+
+            let totalQuantity = 0;
+
+            let subtotal = 0;
+
+            let addonsTotal = 0;
+
+
+            cart.forEach(function(item) {
+
+                const quantity = Number(item.quantity);
+
+                totalQuantity += quantity;
+
+                subtotal +=
+                    Number(item.price) * quantity;
+
+                addonsTotal +=
+                    calculateAddonTotal(item) * quantity;
+
+            });
+
+
+            const grandTotal =
+                subtotal + addonsTotal;
+
+
+            document.getElementById(
+                "summary-quantity"
+            ).textContent = totalQuantity;
+
+
+            document.getElementById(
+                "summary-subtotal"
+            ).textContent =
+                formatPrice(subtotal);
+
+
+            document.getElementById(
+                "summary-addons"
+            ).textContent =
+                formatPrice(addonsTotal);
+
+
+            document.getElementById(
+                "summary-total"
+            ).textContent =
+                formatPrice(grandTotal);
+
+        }
+
+
+        /* ======================================
+           CHANGE PRODUCT QUANTITY
+        ====================================== */
+
+        function changeQuantity(cartId, amount) {
+
+            const item = cart.find(function(product) {
+
+                return product.cartId === cartId;
+
+            });
+
+            if (!item) {
+
+                return;
+
+            }
+
+            const newQuantity =
+                Number(item.quantity) + amount;
+
+            if (newQuantity < 1 || newQuantity > 20) {
+
+                return;
+
+            }
+
+            item.quantity = newQuantity;
+
+            item.total = calculateItemTotal(item);
+
+
+            if (saveCart()) {
+
+                renderCart();
+
+                showStatus("Shopping cart updated.");
+
+                const action =
+                    amount > 0 ? "increase" : "decrease";
+
+                const buttons = document.querySelectorAll(
+                    "#cart-items button[data-id]"
+                );
+
+                const matchingButton =
+                    Array.from(buttons).find(function(button) {
+
+                        return button.dataset.id === cartId &&
+                            button.dataset.action === action &&
+                            !button.disabled;
+
+                    });
+
+                const fallbackButton =
+                    Array.from(buttons).find(function(button) {
+
+                        return button.dataset.id === cartId &&
+                            !button.disabled;
+
+                    });
+
+                (matchingButton || fallbackButton)?.focus();
+
+            }
+
+        }
+
+
+        /* ======================================
+           REMOVE INDIVIDUAL PRODUCT
+           WITH LUXURY POPUP
+        ====================================== */
+
+        async function removeItem(cartId) {
+
+            const item = cart.find(function(product) {
+
+                return product.cartId === cartId;
+
+            });
+
+            if (!item) {
+
+                return;
+
+            }
+
+
+            /* SHOW LUXURY CONFIRMATION */
+
+            const confirmed = await luxuryConfirm(
+
+                "Remove This Bouquet?",
+
+                "Would you like to remove " +
+                item.name +
+                " from your shopping bag?",
+
+                "REMOVE BOUQUET"
+
+            );
+
+
+            if (!confirmed) {
+
+                return;
+
+            }
+
+
+            cart = cart.filter(function(product) {
+
+                return product.cartId !== cartId;
+
+            });
+
+
+            if (saveCart()) {
+
+                renderCart();
+
+                showStatus(
+                    item.name + " has been removed."
+                );
+
+                const nextButton = document.querySelector(
+                    "#cart-items button:not(:disabled)"
+                );
+
+                const emptyLink = document.querySelector(
+                    "#empty-cart a"
+                );
+
+                (nextButton || emptyLink)?.focus();
+
+            }
+
+        }
+
+
+        /* HANDLE CART BUTTONS */
+
+        document.getElementById(
+            "cart-items"
+        ).addEventListener("click", function(event) {
+
+            const button =
+                event.target.closest("button[data-action]");
+
+            if (!button) {
+
+                return;
+
+            }
+
+            const cartId = button.dataset.id;
+
+            const action = button.dataset.action;
+
+
+            if (action === "increase") {
+
+                changeQuantity(cartId, 1);
+
+            }
+
+
+            if (action === "decrease") {
+
+                changeQuantity(cartId, -1);
+
+            }
+
+
+            if (action === "remove") {
+
+                removeItem(cartId);
+
+            }
+
+        });
+
+
+        /* ======================================
+           CLEAR ENTIRE SHOPPING CART
+           WITH LUXURY POPUP
+        ====================================== */
+
+        document.getElementById(
+            "clear-cart"
+        ).addEventListener("click", async function() {
+
+
+            /* SHOW LUXURY CONFIRMATION */
+
+            const confirmed = await luxuryConfirm(
+
+                "Clear Your Shopping Bag?",
+
+                "Are you sure you wish to remove all your beautiful blooms from your shopping bag?",
+
+                "CLEAR BAG"
+
+            );
+
+
+            if (!confirmed) {
+
+                return;
+
+            }
+
+
+            cart = [];
+
+
+            if (saveCart()) {
+
+                renderCart();
+
+                showStatus(
+                    "Your shopping cart has been cleared."
+                );
+
+                document.querySelector(
+                    "#empty-cart a"
+                ).focus();
+
+            }
+
+        });
+
+
+        /* ======================================
+           PROCEED TO ORDER ENQUIRY
+        ====================================== */
+
+        document.getElementById(
+            "checkout-button"
+        ).addEventListener("click", function() {
+
+            if (cart.length === 0) {
+
+                alert("Your shopping cart is empty.");
+
+                return;
+
+            }
+
+
+            let orderDetails =
+
+                "Hello Fleur de Luxe!\n\n" +
+
+                "I would like to enquire about the " +
+
+                "following bouquet order:\n\n";
+
+
+            let grandTotal = 0;
+
+
+            cart.forEach(function(item, index) {
+
+                const itemTotal =
+                    calculateItemTotal(item);
+
+                grandTotal += itemTotal;
+
+
+                orderDetails +=
+
+                    (index + 1) + ". " +
+
+                    item.name + "\n";
+
+
+                orderDetails +=
+
+                    "Occasion: " +
+
+                    (
+                        occasionNames[item.occasion] ||
+                        "Special Occasions"
+                    ) + "\n";
+
+
+                orderDetails +=
+
+                    "Flowers: " +
+
+                    (item.flowers || "Not specified") + "\n";
+
+
+                orderDetails +=
+
+                    "Quantity: " +
+
+                    item.quantity + "\n";
+
+
+                orderDetails +=
+
+                    "Price per bouquet: " +
+
+                    formatPrice(item.price) + "\n";
+
+
+                const addons = Array.isArray(item.addons)
+                    ? item.addons.filter(Boolean)
+                    : [];
+
+
+                if (addons.length > 0) {
+
+                    orderDetails +=
+                        "Gift Add-ons (per bouquet):\n";
+
+                    addons.forEach(function(addon) {
+
+                        orderDetails +=
+
+                            "- " + addon.name +
+
+                            " (" +
+
+                            formatPrice(addon.price) +
+
+                            ")\n";
+
+                    });
+
+                } else {
+
+                    orderDetails +=
+
+                        "Gift Add-ons: None\n";
+
+                }
+
+
+                if (item.message) {
+
+                    orderDetails +=
+
+                        "Gift Message: " +
+
+                        item.message + "\n";
+
+                }
+
+
+                orderDetails +=
+
+                    "Item Total: " +
+
+                    formatPrice(itemTotal) +
+
+                    "\n\n";
+
+            });
+
+
+            orderDetails +=
+
+                "Estimated Total: " +
+
+                formatPrice(grandTotal) +
+
+                "\n";
+
+
+            orderDetails +=
+
+                "Delivery Charges: To be confirmed\n\n";
+
+
+            orderDetails +=
+
+                "Please confirm the availability " +
+
+                "and delivery arrangements. Thank you!";
+
+
+            /* SAVE ORDER DETAILS FOR CONTACT PAGE */
+
+            try {
+
+                sessionStorage.setItem(
+
+                    "fleurDeLuxeOrder",
+
+                    orderDetails
+
+                );
+
+            } catch (error) {
+
+                alert(
+                    "Unable to transfer your order. " +
+                    "Please enable browser storage."
+                );
+
+                return;
+
+            }
+
+
+            /* REDIRECT TO CONTACT PAGE */
+
+            window.location.href =
+
+                "contact.html?checkout=1";
+
+        });
+
+
+        /* REFRESH CART WHEN RETURNING TO PAGE */
+
+        window.addEventListener(
+            "pageshow", function() {
+
+                cart = getCart();
+
+                renderCart();
+
+            }
+        );
+
+
+        window.addEventListener(
+            "storage", function(event) {
+
+                if (event.key === CART_KEY || event.key === null) {
+
+                    cart = getCart();
+
+                    renderCart();
+
+                }
+
+            }
+        );
+
+
+        /* INITIALIZE SHOPPING CART */
+
+        renderCart();
+
+    </script>
+
+</body>
+
+</html>

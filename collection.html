@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Discover our elegant bouquet collections for every special occasion.">
+
+    <title>Bouquet Collection | Fleur de Luxe</title>
+
+    <link rel="icon" type="image/png" href="icon.png">
+
+    <!-- GOOGLE FONTS -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- EXISTING STYLESHEET -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- COLLECTION PAGE STYLES -->
+    <style>
+
+        .bouquet-section {
+            background: #fff8ef;
+            padding: 60px 8%;
+            min-height: 500px;
+        }
+
+        .breadcrumb {
+            max-width: 1200px;
+            margin: 0 auto 35px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #6a535a;
+            line-height: 1.8;
+        }
+
+        .breadcrumb a {
+            color: #541326;
+            text-decoration: none;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .collection-description {
+            max-width: 750px;
+            margin: 20px auto;
+            text-align: center;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            line-height: 1.9;
+            color: #6a535a;
+        }
+
+        .occasion-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 35px auto;
+            max-width: 1200px;
+        }
+
+        .occasion-filter a {
+            background: transparent;
+            border: 1px solid #d6b476;
+            color: #541326;
+            padding: 10px 16px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 11px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .occasion-filter a:hover,
+        .occasion-filter a.active {
+            background: #541326;
+            color: #fff8ef;
+        }
+
+        .collection-count {
+            max-width: 1200px;
+            margin: 25px auto 15px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            color: #6a535a;
+        }
+
+
+        /* BOUQUET GRID */
+
+        .bouquet-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px;
+    max-width: 1200px;
+    margin: 0 auto 45px;
+}
+
+.bouquet-grid .bouquet-card {
+    width: calc((100% - 56px) / 3);
+}
+
+@media (max-width: 900px) {
+    .bouquet-grid .bouquet-card {
+        width: calc((100% - 28px) / 2);
+    }
+}
+
+@media (max-width: 600px) {
+    .bouquet-grid .bouquet-card {
+        width: 100%;
+    }
+}
+
+        .bouquet-card {
+            background: #ffffff;
+            border: 1px solid #e8d8c8;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(84,19,38,0.08);
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .bouquet-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 28px rgba(84,19,38,0.15);
+        }
+
+
+        /* BOUQUET PICTURES */
+
+        .bouquet-image {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .bouquet-image img {
+            width: 100%;
+            height: 330px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .bouquet-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .bouquet-label {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #541326;
+            color: #fff8ef;
+            padding: 7px 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+
+        /* BOUQUET CONTENT */
+
+        .bouquet-content {
+            padding: 25px 22px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .bouquet-content h3 {
+            font-family: 'Playfair Display', serif;
+            color: #541326;
+            font-size: 23px;
+            margin: 0 0 10px;
+        }
+
+        .bouquet-flowers {
+            font-family: 'Poppins', sans-serif;
+            color: #6a535a;
+            font-size: 12px;
+            line-height: 1.8;
+            margin-bottom: 12px;
+            flex: 1;
+        }
+
+        .bouquet-price {
+            font-family: 'Playfair Display', serif;
+            color: #541326;
+            font-size: 21px;
+            font-weight: 600;
+            margin: 10px 0 20px;
+        }
+
+
+        /* VIEW DETAILS BUTTON */
+
+        .view-details {
+            display: block;
+            background: #541326;
+            color: #fff8ef;
+            border: 1px solid #d6b476;
+            padding: 13px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .view-details:hover,
+        .view-details:focus-visible {
+            background: #290c18;
+            color: #ffffff;
+        }
+
+
+        /* BACK BUTTON */
+
+        .back-occasions {
+            text-align: center;
+            margin-top: 35px;
+        }
+
+        .back-occasions a {
+            display: inline-block;
+            border: 1px solid #541326;
+            color: #541326;
+            padding: 13px 25px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 12px;
+            letter-spacing: 1px;
+            text-decoration: none;
+            transition: 0.3s ease;
+        }
+
+        .back-occasions a:hover {
+            background: #541326;
+            color: #fff8ef;
+        }
+
+        .collection-error {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px 20px;
+            color: #541326;
+            font-family: 'Poppins', sans-serif;
+        }
+
+
+        /* TABLET RESPONSIVE DESIGN */
+
+        @media (max-width: 900px) {
+
+            .bouquet-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .bouquet-image img {
+                height: 280px;
+            }
+
+        }
+
+
+        /* MOBILE RESPONSIVE DESIGN */
+
+        @media (max-width: 600px) {
+
+            .bouquet-section {
+                padding: 40px 6%;
+            }
+
+            .bouquet-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bouquet-image img {
+                height: 320px;
+            }
+
+            .occasion-filter {
+                gap: 8px;
+            }
+
+            .occasion-filter a {
+                font-size: 10px;
+                padding: 9px 12px;
+            }
+
+        }
+
+
+        /* REDUCED MOTION */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .bouquet-card,
+            .bouquet-image img,
+            .view-details {
+                transition: none;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <!-- ANNOUNCEMENT BAR -->
+
+    <div class="announcement">
+
+        ✦ ELEGANT BLOOMS FOR EVERY OCCASION ✦
+
+    </div>
+
+
+    <!-- HEADER -->
+
+    <header>
+
+        <h1 class="logo">Fleur de Luxe</h1>
+
+        <p class="tagline">
+
+            Where Every Bloom Tells a Story
+
+        </p>
+
+    </header>
+
+
+    <!-- NAVIGATION -->
+
+    <nav aria-label="Main navigation">
+
+        <a href="index.html">HOME</a>
+
+        <a href="about.html">ABOUT US</a>
+
+        <a href="flowers.html">OUR FLOWERS</a>
+
+        <a href="occasions.html" class="active">
+
+            OCCASIONS
+
+        </a>
+
+        <a href="gallery.html">GALLERY</a>
+
+        <a href="contact.html">CONTACT US</a>
+
+        <a href="cart.html">CART</a>
+
+    </nav>
+
+
+    <main>
+
+        <!-- ====================================
+             DYNAMIC PAGE BANNER
+        ===================================== -->
+
+        <div class="page-banner"
+             id="collection-banner">
+
+            <p>
+
+                THE FLEUR DE LUXE COLLECTION
+
+            </p>
+
+            <h2 id="banner-title">
+
+                Bouquet Collection
+
+            </h2>
+
+            <p id="banner-subtitle">
+
+                BEAUTIFULLY ARRANGED, THOUGHTFULLY GIVEN
+
+            </p>
+
+        </div>
+
+
+        <!-- BOUQUET COLLECTION -->
+
+        <section class="bouquet-section">
+
+
+            <!-- BREADCRUMB -->
+
+            <div class="breadcrumb">
+
+                <a href="index.html">Home</a>
+
+                /
+
+                <a href="occasions.html">Occasions</a>
+
+                /
+
+                <span id="breadcrumb-title">
+
+                    Bouquet Collection
+
+                </span>
+
+            </div>
+
+
+            <!-- SECTION HEADING -->
+
+            <div class="section-heading">
+
+                <p class="script">
+
+                    Handcrafted with Love
+
+                </p>
+
+                <h2 id="collection-title">
+
+                    Discover Our Bouquets
+
+                </h2>
+
+                <div class="ornament">
+
+                    ❀ ✦ ❀
+
+                </div>
+
+            </div>
+
+
+            <!-- COLLECTION DESCRIPTION -->
+
+            <p class="collection-description"
+               id="collection-description">
+
+                Discover our thoughtfully arranged bouquets
+                for your special moments.
+
+            </p>
+
+
+            <!-- OCCASION FILTER -->
+
+            <div class="occasion-filter"
+                 aria-label="Browse occasions">
+
+                <a href="collection.html?occasion=0"
+                   data-occasion="0">
+
+                    ANNIVERSARY
+
+                </a>
+
+                <a href="collection.html?occasion=1"
+                   data-occasion="1">
+
+                    BIRTHDAY
+
+                </a>
+
+                <a href="collection.html?occasion=2"
+                   data-occasion="2">
+
+                    WEDDING
+
+                </a>
+
+                <a href="collection.html?occasion=3"
+                   data-occasion="3">
+
+                    GRADUATION
+
+                </a>
+
+                <a href="collection.html?occasion=4"
+                   data-occasion="4">
+
+                    MOTHER'S DAY
+
+                </a>
+
+                <a href="collection.html?occasion=5"
+                   data-occasion="5">
+
+                    SYMPATHY
+
+                </a>
+
+            </div>
+
+
+            <!-- NUMBER OF PRODUCTS -->
+
+            <p class="collection-count"
+               id="collection-count">
+
+            </p>
+
+
+            <!-- DYNAMIC BOUQUET CARDS -->
+
+            <div class="bouquet-grid"
+                 id="bouquet-grid">
+
+                <!-- Bouquet cards will appear here -->
+
+            </div>
+
+
+            <noscript>
+
+                <p>
+
+                    Please enable JavaScript to view
+                    our bouquet collections.
+
+                </p>
+
+            </noscript>
+
+
+            <!-- BACK BUTTON -->
+
+            <div class="back-occasions">
+
+                <a href="occasions.html">
+
+                    ← BACK TO OCCASIONS
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- CLOSING SECTION -->
+
+        <section class="closing">
+
+            <p class="script">
+
+                A Little Luxury, A Lot of Love
+
+            </p>
+
+            <h2>
+
+                Make Every Moment Bloom
+
+            </h2>
+
+            <p>
+
+                Find the perfect bouquet to express
+                your feelings and create beautiful memories.
+
+            </p>
+
+            <a href="contact.html" class="btn">
+
+                CONTACT US
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <h2>Fleur de Luxe</h2>
+
+        <p>
+
+            Where Every Bloom Tells a Story
+
+        </p>
+
+        <p>
+
+            Creating beautiful moments,
+            one flower at a time.
+
+        </p>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+
+            <a href="about.html">About</a>
+
+            <a href="flowers.html">Flowers</a>
+
+            <a href="occasions.html">Occasions</a>
+
+            <a href="gallery.html">Gallery</a>
+
+            <a href="contact.html">Contact</a>
+
+            <a href="cart.html">Cart</a>
+
+        </div>
+
+        <div class="copyright">
+
+            &copy; 2026 Fleur de Luxe.
+            All Rights Reserved.
+
+        </div>
+
+    </footer>
+
+
+    <!-- BOUQUET PRODUCT DATA -->
+
+    <script src="shop-data.js"></script>
+
+
+    <!-- ====================================
+         COLLECTION JAVASCRIPT
+    ===================================== -->
+
+    <script>
+
+
+        /* OCCASION NAMES */
+
+        const occasionNames = [
+
+            "Anniversary & Romance",
+
+            "Birthday Celebrations",
+
+            "Weddings & Engagements",
+
+            "Graduation",
+
+            "Mother's Day",
+
+            "Sympathy & Condolences"
+
+        ];
+
+
+        /* ====================================
+           OCCASION BANNER PICTURES
+        ===================================== */
+
+        const occasionBanners = [
+
+            "anniversary-banner.jpg",
+
+            "birthday-banner.jpg",
+
+            "wedding-banner.jpg",
+
+            "graduation-banner.jpg",
+
+            "mother-banner.jpg",
+
+            "sympathy-banner.jpg"
+
+        ];
+
+
+        /* OCCASION BANNER SUBTITLES */
+
+        const occasionSubtitles = [
+
+            "CELEBRATE YOUR TIMELESS LOVE",
+
+            "MAKE THEIR SPECIAL DAY BLOOM",
+
+            "WHERE FOREVER BEGINS",
+
+            "CELEBRATE EVERY BEAUTIFUL ACHIEVEMENT",
+
+            "FOR THE WOMAN WHO MEANS EVERYTHING",
+
+            "EXPRESSING COMFORT, LOVE AND REMEMBRANCE"
+
+        ];
+
+
+        /* OCCASION DESCRIPTIONS */
+
+        const occasionDescriptions = [
+
+            "Celebrate everlasting love with romantic bouquets, elegantly arranged to express affection and create unforgettable memories.",
+
+            "Brighten someone's special day with cheerful and colourful bouquets filled with happiness and love.",
+
+            "Discover elegant floral arrangements designed to complement beautiful weddings, engagements and romantic celebrations.",
+
+            "Celebrate achievements and new beginnings with meaningful bouquets that express pride and congratulations.",
+
+            "Express your gratitude and unconditional love with thoughtfully arranged flowers for the most special woman in your life.",
+
+            "Offer comfort, peace and heartfelt support with gentle floral arrangements during difficult moments."
+
+        ];
+
+
+        /* ====================================
+           GET SELECTED OCCASION OR FLOWER
+        ===================================== */
+
+        const params = new URLSearchParams(
+            window.location.search
+        );
+
+        const requestedOccasion = Number(
+            params.get("occasion") || 0
+        );
+
+        const occasionIndex =
+            Number.isInteger(requestedOccasion) &&
+            requestedOccasion >= 0 &&
+            requestedOccasion < occasionNames.length
+                ? requestedOccasion
+                : 0;
+
+
+        /* ====================================
+           FLOWER COLLECTION SETTINGS
+
+           FLOWER NAME, BANNER AND SEARCH KEYWORDS
+        ===================================== */
+
+        const flowerCollections = {
+
+            roses: [
+                "Royal Roses",
+                "roses.jpg",
+                /\broses?\b/i
+            ],
+
+            tulips: [
+                "Timeless Tulips",
+                "tulips.jpg",
+                /\btulips?\b/i
+            ],
+
+            orchids: [
+                "Exquisite Orchids",
+                "orchids.jpg",
+                /\borchids?\b/i
+            ],
+
+            carnations: [
+                "Charming Carnations",
+                "carnations.jpg",
+                /\bcarnations?\b/i
+            ],
+
+            peonies: [
+                "Precious Peonies",
+                "peonys.jpg",
+                /\b(?:peonies|peony|peonys)\b/i
+            ],
+
+            sunflowers: [
+                "Sunshine Sunflowers",
+                "sunflowers.jpg",
+                /\bsunflowers?\b/i
+            ],
+
+            velvet: [
+                "Velvet Flowers",
+                "violets.jpg",
+                /\bviolets?\b/i
+            ],
+
+            chrysanthemums: [
+                "Golden Chrysanthemums",
+                "chrysanthemums.jpg",
+                /\bchrysanthemums?\b/i
+            ],
+
+            daisies: [
+                "Darling Daisies",
+                "daisys.jpg",
+                /\b(?:daisies|daisy|daisys)\b/i
+            ],
+
+            hydrangeas: [
+                "Heavenly Hydrangeas",
+                "hydrangeas.jpg",
+                /\bhydrangeas?\b/i
+            ],
+
+            lilies: [
+                "Lovely Lilies",
+                "lilys.jpg",
+                /\b(?:lilies|lily|lilys)\b/i
+            ],
+
+            gypsophila: [
+                "Graceful Gypsophila",
+                "gypsophilas.jpg",
+                /\b(?:gypsophilas?|baby['’]?s breath)\b/i
+            ],
+
+            lavender: [
+                "Lovely Lavender",
+                "lavendars.jpg",
+                /\b(?:lavender|lavendar)\b/i
+            ],
+
+            eucalyptus: [
+                "Evergreen Eucalyptus",
+                "eucalyptuss.jpg",
+                /\beucalyptus\b/i
+            ]
+
+        };
+
+
+        /* GET SELECTED FLOWER */
+
+        const selectedFlower =
+            params.get("flower");
+
+        const flower =
+            Object.prototype.hasOwnProperty.call(
+                flowerCollections,
+                selectedFlower
+            )
+                ? flowerCollections[selectedFlower]
+                : null;
+
+
+        /* GET COLLECTION NAME */
+
+        const collectionName = flower
+            ? flower[0]
+            : occasionNames[occasionIndex];
+
+
+        /* GET SELECTED BANNER */
+
+        const selectedBanner = flower
+            ? flower[1]
+            : occasionBanners[occasionIndex];
+
+
+        /* UPDATE PAGE TITLE */
+
+        document.title =
+            collectionName + " | Fleur de Luxe";
+
+
+        /* UPDATE BANNER TITLE */
+
+        document.getElementById(
+            "banner-title"
+        ).textContent = collectionName;
+
+
+        /* UPDATE BREADCRUMB */
+
+        document.getElementById(
+            "breadcrumb-title"
+        ).textContent = collectionName;
+
+
+        /* UPDATE COLLECTION TITLE */
+
+        document.getElementById(
+            "collection-title"
+        ).textContent =
+            collectionName + " Collection";
+
+
+        /* UPDATE COLLECTION DESCRIPTION */
+
+        document.getElementById(
+            "collection-description"
+        ).textContent = flower
+
+            ? "Discover our beautiful bouquets featuring " +
+              (selectedFlower === "velvet"
+                  ? "velvet flowers"
+                  : selectedFlower) +
+              "."
+
+            : occasionDescriptions[occasionIndex];
+
+
+        /* UPDATE BANNER SUBTITLE */
+
+        document.getElementById(
+            "banner-subtitle"
+        ).textContent = flower
+
+            ? "EXPLORE OUR FLORAL COLLECTION"
+
+            : occasionSubtitles[occasionIndex];
+
+
+        /* ====================================
+           AUTOMATIC BANNER BACKGROUND
+        ===================================== */
+
+        const banner =
+            document.getElementById(
+                "collection-banner"
+            );
+
+        const bannerImage = new Image();
+
+
+        /* CHANGE BANNER WHEN PICTURE IS LOADED */
+
+        bannerImage.onload = function() {
+
+            banner.style.setProperty(
+
+                "--flower-background",
+
+                `url("${selectedBanner}")`
+
+            );
+
+            banner.style.setProperty(
+
+                "background-image",
+
+                `linear-gradient(
+                    rgba(41,12,24,0.30),
+                    rgba(41,12,24,0.30)
+                ),
+                url("${selectedBanner}")`,
+
+                "important"
+
+            );
+
+        };
+
+
+        /* LOAD SELECTED BANNER PICTURE */
+
+        bannerImage.src = selectedBanner;
+
+
+        /* ====================================
+           FLOWER COLLECTION NAVIGATION
+        ===================================== */
+
+        if (flower) {
+
+
+            /* HIDE OCCASION FILTER */
+
+            document.querySelector(
+                ".occasion-filter"
+            ).style.display = "none";
+
+
+            /* CHANGE BREADCRUMB TO OUR FLOWERS */
+
+            const breadcrumb =
+                document.querySelector(
+                    '.breadcrumb a[href="occasions.html"]'
+                );
+
+            breadcrumb.href = "flowers.html";
+
+            breadcrumb.textContent = "Our Flowers";
+
+
+            /* CHANGE BACK BUTTON */
+
+            const back =
+                document.querySelector(
+                    ".back-occasions a"
+                );
+
+            back.href = "flowers.html";
+
+            back.textContent =
+                "← BACK TO OUR FLOWERS";
+
+
+            /* CHANGE ACTIVE NAVIGATION */
+
+            document.querySelector(
+                'nav a[href="occasions.html"]'
+            ).classList.remove("active");
+
+            document.querySelector(
+                'nav a[href="flowers.html"]'
+            ).classList.add("active");
+
+
+        } else {
+
+
+            /* HIGHLIGHT SELECTED OCCASION */
+
+            document.querySelectorAll(
+                ".occasion-filter a"
+            ).forEach(function(link) {
+
+                if (
+
+                    Number(link.dataset.occasion)
+                    === occasionIndex
+
+                ) {
+
+                    link.classList.add("active");
+
+                    link.setAttribute(
+                        "aria-current", "page"
+                    );
+
+                }
+
+            });
+
+        }
+
+
+        /* ====================================
+           DISPLAY BOUQUET PRODUCTS
+        ===================================== */
+
+        const bouquetGrid =
+            document.getElementById("bouquet-grid");
+
+
+        if (typeof bouquetProducts !== "undefined") {
+
+
+            /* FILTER PRODUCTS BY FLOWER OR OCCASION */
+
+            const selectedBouquets =
+                bouquetProducts.filter(function(product) {
+
+                    return flower
+
+                        ? flower[2].test(
+                            String(product.flowers || "")
+                        )
+
+                        : product.occasion === occasionIndex;
+
+                });
+
+
+            /* DISPLAY NUMBER OF BOUQUETS */
+
+            document.getElementById(
+                "collection-count"
+            ).textContent =
+
+                selectedBouquets.length +
+                " bouquet selections";
+
+
+            /* NO PRODUCTS AVAILABLE */
+
+            if (selectedBouquets.length === 0) {
+
+                bouquetGrid.innerHTML = `
+
+                    <p class="collection-error">
+
+                        No bouquets are currently available
+                        for this ${flower ? "flower" : "occasion"}.
+
+                    </p>
+
+                `;
+
+            }
+
+
+            /* CREATE BOUQUET CARDS */
+
+            selectedBouquets.forEach(function(product) {
+
+                const card =
+                    document.createElement("article");
+
+                card.className = "bouquet-card";
+
+                card.innerHTML = `
+
+                    <div class="bouquet-image">
+
+                        <a href="product.html?id=${encodeURIComponent(product.id)}">
+
+                            <img src="${product.image}"
+                                 alt="${product.name}"
+                                 loading="lazy">
+
+                        </a>
+
+                        <span class="bouquet-label">
+
+                            FLEUR DE LUXE
+
+                        </span>
+
+                    </div>
+
+
+                    <div class="bouquet-content">
+
+                        <h3>
+
+                            ${product.name}
+
+                        </h3>
+
+                        <p class="bouquet-flowers">
+
+                            ${product.flowers}
+
+                        </p>
+
+                        <p class="bouquet-price">
+
+                            RM ${Number(product.price).toFixed(2)}
+
+                        </p>
+
+                        <a class="view-details"
+                           href="product.html?id=${encodeURIComponent(product.id)}">
+
+                            VIEW DETAILS
+
+                        </a>
+
+                    </div>
+
+                `;
+
+                bouquetGrid.appendChild(card);
+
+            });
+
+        } else {
+
+            bouquetGrid.innerHTML = `
+
+                <p class="collection-error">
+
+                    Our bouquet collection is coming soon.
+
+                </p>
+
+            `;
+
+        }
+
+    </script>
+
+</body>
+
+</html>
