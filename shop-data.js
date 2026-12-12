@@ -311,7 +311,7 @@ const bouquetProducts = [
         name: "Gentle Remembrance",
         price: 169.00,
 
-        image: "gentle-remembrance.PNG",
+        image: "gentle-remembrance.png",
 
         flowers: "Pastel blue hydrangeas, lavender roses, blush pink roses, white lilies, lavender, baby's breath and eucalyptus",
 
